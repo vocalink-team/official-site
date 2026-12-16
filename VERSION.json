@@ -1,13 +1,14 @@
 {
   "product": "Vocalink-team Official Site",
-  "version": "v2.26.0",
-  "updated": "2026-12-16T13:57:30Z",
+  "version": "v2.26.1",
+  "updated": "2026-12-16T14:02:12Z",
   "versioning": {
     "major": "大規模変更",
     "minor": "機能追加",
     "patch": "軽微な修正"
   },
   "changes": [
+    "style: 公式サイトを白基調のデザインに変更 (#14)",
     "feat: サイトイメージ図に基づくトップページの作り直しと料金一覧ページの追加 (#13)",
     "fix: restore NEWS logo and search contrast and align search controls",
     "style: share official-site navigation and typography with public NEWS",
@@ -26,8 +27,7 @@
     "Update index.html",
     "Remove electronic signature pages and navigation",
     "Create CNAME",
-    "fix: synchronize site versions and display update timestamps in JST",
-    "fix: show version dashboard update times in Japan Standard Time (Asia/Tokyo)"
+    "fix: synchronize site versions and display update timestamps in JST"
   ],
-  "commit": "181754fc9da7b5d242da2df245c4b563b036ebca"
+  "commit": "d903e06efde55f6d487110bb112b5ae2a19910b4"
 }
