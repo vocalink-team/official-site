@@ -6,11 +6,11 @@ const out = path.join(root, '_site');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 for (const name of fs.readdirSync(root)) {
-  if (/\.(html|css|js)$/.test(name) || ['VERSION.json', 'robots.txt', 'sitemap.xml', 'CNAME'].includes(name)) {
+  if (/\.(html|css|js)$/.test(name) || ['VERSION.json', 'robots.txt', 'sitemap.xml', 'CNAME', 'og-image.png'].includes(name)) {
     fs.copyFileSync(path.join(root, name), path.join(out, name));
   }
 }
-for (const name of ['index.html', 'admin.html', 'recruit.html', 'VERSION.json', 'CNAME', 'robots.txt', 'sitemap.xml']) {
+for (const name of ['index.html', 'admin.html', 'recruit.html', 'VERSION.json', 'CNAME', 'robots.txt', 'sitemap.xml', 'og-image.png']) {
   if (!fs.existsSync(path.join(out, name))) throw new Error('Missing published file: ' + name);
 }
 console.log('Prepared', fs.readdirSync(out).length, 'public files.');
