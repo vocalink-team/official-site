@@ -36,7 +36,7 @@
 /* recruit */
 .recruit-page .form{margin-top:44px;padding:34px}
 .recruit-page .form>label:first-of-type{margin-top:20px}
-.recruit-page .btn{width:100%;margin-top:20px}
+.recruit-page form .btn{width:100%;margin-top:20px}
 .recruit-page .msg{display:none;margin-top:16px}
 .recruit-page .msg.ok,.recruit-page .msg.err{display:block}
 .recruit-page .admin{margin-top:56px;padding-top:30px;border-top:1px solid var(--line)}
@@ -145,4 +145,58 @@
   .status-page .overall{flex-direction:column;align-items:flex-start}
   .status-page .service{grid-template-columns:1fr}
   .legal-page .item{grid-template-columns:1fr;gap:4px}
+}
+
+/* recruit page (full hiring page) */
+.recruit-page main{width:min(1080px,calc(100% - 48px))}
+.recruit-page .rec-hero{padding:10px 0 40px}
+.recruit-page .rec-hero h1{font-size:clamp(52px,9vw,120px);margin:24px 0 14px}
+.recruit-page .rec-catch{margin:0 0 14px;font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.recruit-page .rec-sec{padding:90px 0 0}
+.recruit-page .sec-head{margin-bottom:40px}
+.recruit-page .sec-title{font-size:clamp(28px,4vw,46px)}
+.recruit-page .rec-message{max-width:760px;margin-left:260px}
+.recruit-page .rec-message p{font-size:16px;color:var(--text);line-height:2.1}
+.recruit-page .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.recruit-page .feat{padding:30px}
+.recruit-page .feat-no{font:11px var(--mono);letter-spacing:.16em;color:var(--a1)}
+.recruit-page .feat h3{margin:34px 0 10px;font-size:20px}
+.recruit-page .feat p{margin:0;font-size:13.5px}
+.recruit-page .job-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.recruit-page .job{padding:32px;display:flex;flex-direction:column}
+.recruit-page .job h3{margin:26px 0 10px;font-size:23px;letter-spacing:-.02em}
+.recruit-page .job h3 small{display:block;margin-top:4px;font:11px var(--mono);letter-spacing:.14em;color:var(--dim);font-weight:400}
+.recruit-page .job>p{margin:0 0 18px;font-size:14px}
+.recruit-page .job-cols{display:grid;gap:16px;flex:1;padding-top:18px;border-top:1px solid var(--line)}
+.recruit-page .job h4{margin:0 0 6px;font:11px var(--mono);letter-spacing:.14em;color:var(--a1);font-weight:500}
+.recruit-page .job ul{margin:0;padding-left:1.15em}
+.recruit-page .job li{font-size:13.5px;line-height:1.85}
+.recruit-page .job-apply{margin-top:24px;justify-content:center}
+.recruit-page .rec-note{margin:20px 0 0;font-size:13.5px}
+.recruit-page .req{padding:14px 34px}
+.recruit-page .req dd small{color:var(--muted)}
+.recruit-page .rec-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.recruit-page .rec-flow li{padding:26px;position:relative}
+.recruit-page .rec-flow i{font:11px var(--mono);font-style:normal;letter-spacing:.14em;color:var(--a1)}
+.recruit-page .rec-flow strong{display:block;margin:28px 0 8px;font-size:16px;color:var(--text)}
+.recruit-page .rec-flow p{margin:0;font-size:13px;line-height:1.85}
+.recruit-page .faq{border-top:1px solid var(--line)}
+.recruit-page .faq details{border-bottom:1px solid var(--line)}
+.recruit-page .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 6px;font-weight:600;font-size:15.5px}
+.recruit-page .faq summary::-webkit-details-marker{display:none}
+.recruit-page .faq summary:before{content:"Q";margin-right:-6px;font:600 14px var(--mono);color:var(--a2)}
+.recruit-page .faq summary{justify-content:flex-start}
+.recruit-page .faq summary:after{content:"+";margin-left:auto;font:400 20px var(--mono);color:var(--dim);transition:transform .2s}
+.recruit-page .faq details[open] summary:after{transform:rotate(45deg)}
+.recruit-page .faq details p{margin:0;padding:0 6px 22px 30px;font-size:14px}
+.recruit-page #entry .form{margin-top:26px}
+.recruit-page .admin{margin-top:80px;padding-top:26px;border-top:1px solid var(--line);font-size:13px}
+.recruit-page .admin p{margin:12px 0 4px}
+@media(max-width:860px){
+  .recruit-page main{width:calc(100% - 32px)}
+  .recruit-page .rec-message{margin-left:0}
+  .recruit-page .feat-grid,.recruit-page .job-list{grid-template-columns:1fr}
+  .recruit-page .rec-flow{grid-template-columns:1fr 1fr}
+  .recruit-page .rec-sec{padding-top:70px}
+  .recruit-page .req{padding:8px 22px}
 }
