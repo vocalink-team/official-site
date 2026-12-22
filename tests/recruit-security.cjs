@@ -2,10 +2,10 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {stripTypeScriptTypes}=require('node:module');
 const source=stripTypeScriptTypes(fs.readFileSync(require('node:path').join(__dirname,'../supabase/functions/submit-team-application-secure/index.ts'),'utf8').replace(/^import .*;\n/gm,''));
 function harness(overrides={}){
- let handler,inserted=0;
- const db={rpc:async()=>({data:overrides.rateAllowed!==false,error:null}),from:()=>({insert:()=>{inserted++;return{select:()=>({single:async()=>({data:{id:'test-only',created_at:'2026-10-26',name:'Test',email:'test@example.invalid',role:'Web Developer'},error:null})})}}})};
- vm.runInNewContext(source,{Deno:{env:{get:n=>n==='DISCORD_APPLICATION_WEBHOOK_URL'?undefined:'test-only'},serve:h=>handler=h},createClient:()=>db,Request,Response,URL,URLSearchParams,AbortSignal,TextEncoder,crypto:globalThis.crypto,console,fetch:async()=>new Response(JSON.stringify({success:true,hostname:overrides.hostname||'www.vocalink-team.com',action:overrides.action||'recruit'}),{status:200})});
- return{handler,get inserted(){return inserted}};
+ let handler,inserted=0;const webhooks=[];
+ const db={rpc:async()=>({data:overrides.rateAllowed!==false,error:null}),from:()=>({insert:()=>{inserted++;return{select:()=>({single:async()=>({data:{id:'test-only',created_at:'2026-10-26',role:overrides.role||'Web Developer'},error:null})})}}})};
+ vm.runInNewContext(source,{Deno:{env:{get:n=>n==='DISCORD_APPLICATION_WEBHOOK_URL'?overrides.appHook:n==='DISCORD_REQUEST_WEBHOOK_URL'?overrides.reqHook:'test-only'},serve:h=>handler=h},createClient:()=>db,Request,Response,URL,URLSearchParams,AbortSignal,TextEncoder,crypto:globalThis.crypto,console,fetch:async(url,init)=>{if(url===overrides.appHook||url===overrides.reqHook){webhooks.push({url,payload:JSON.parse(init.body)});if(overrides.hookFails)throw new Error('down');return new Response(null,{status:204})}return new Response(JSON.stringify({success:true,hostname:overrides.hostname||'www.vocalink-team.com',action:overrides.action||'recruit'}),{status:200})}});
+ return{handler,webhooks,get inserted(){return inserted}};
 }
 const body={name:'Test',email:'test@example.invalid',role:'Web Developer',motivation:'Isolated test',consent:true,turnstile_token:'fake-token-used-only-with-stubs'};
 const request=(origin,method='POST',data=body)=>new Request('https://example.invalid',{method,headers:{origin,'content-type':'application/json'},...(method==='OPTIONS'?{}:{body:JSON.stringify(data)})});
@@ -16,3 +16,10 @@ test('verified hostname must match requesting origin',async()=>{const h=harness(
 test('verified action must be recruit',async()=>{const h=harness({action:'other'}),r=await h.handler(request('https://www.vocalink-team.com'));assert.equal(r.status,403);assert.equal(h.inserted,0)});
 test('valid verification follows the insert path with isolated storage',async()=>{const h=harness(),r=await h.handler(request('https://www.vocalink-team.com'));assert.equal(r.status,200);assert.equal(h.inserted,1)});
 test('rate limit is retained',async()=>{const h=harness({rateAllowed:false}),r=await h.handler(request('https://www.vocalink-team.com'));assert.equal(r.status,429);assert.equal(h.inserted,0)});
+
+const appHook='https://discord.example.invalid/api/webhooks/app',reqHook='https://discord.example.invalid/api/webhooks/req';
+test('application notification omits personal data and disables mentions',async()=>{const h=harness({appHook,role:'@everyone Web Developer'}),r=await h.handler(request('https://www.vocalink-team.com','POST',{...body,name:'Secret Name',email:'secret@example.invalid',discord:'secret#0001',motivation:'secret motivation'}));assert.equal(r.status,200);assert.equal(h.webhooks.length,1);const t=JSON.stringify(h.webhooks[0].payload);for(const x of ['Secret Name','secret@example.invalid','secret#0001','secret motivation'])assert.equal(t.includes(x),false,x);assert.deepEqual(h.webhooks[0].payload.allowed_mentions,{parse:[]});assert.equal(h.webhooks[0].url,appHook)});
+test('application notification falls back to the service-request webhook',async()=>{const h=harness({reqHook}),r=await h.handler(request('https://www.vocalink-team.com'));assert.equal(r.status,200);assert.equal(h.webhooks.length,1);assert.equal(h.webhooks[0].url,reqHook)});
+test('the recruitment webhook wins when both are set',async()=>{const h=harness({appHook,reqHook});await h.handler(request('https://www.vocalink-team.com'));assert.deepEqual(h.webhooks.map(w=>w.url),[appHook])});
+test('a failing notification never fails the application',async()=>{const h=harness({appHook,hookFails:true}),r=await h.handler(request('https://www.vocalink-team.com'));assert.equal(r.status,200);assert.equal(h.inserted,1)});
+test('no notification without a webhook or when rate limited',async()=>{const a=harness();await a.handler(request('https://www.vocalink-team.com'));assert.equal(a.webhooks.length,0);const b=harness({appHook,rateAllowed:false});await b.handler(request('https://www.vocalink-team.com'));assert.equal(b.webhooks.length,0)});
