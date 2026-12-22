@@ -1,13 +1,14 @@
 {
   "product": "Vocalink-team Official Site",
-  "version": "v2.28.0",
-  "updated": "2026-12-22T02:08:52Z",
+  "version": "v2.29.0",
+  "updated": "2026-12-22T02:14:43Z",
   "versioning": {
     "major": "大規模変更",
     "minor": "機能追加",
     "patch": "軽微な修正"
   },
   "changes": [
+    "feat: 管理画面を白基調デザインに刷新 (#20)",
     "feat: ローディング・お知らせ・実績・導線の改善と制作フローの追加 (#19)",
     "style: モノトーン配色に青1色のアクセントを追加 (#18)",
     "style: サイト全体を白黒のモノトーン配色に変更 (#17)",
@@ -26,8 +27,7 @@
     "fix: preserve leading newlines and plain-text rendering in administrator request memos",
     "security: restrict images and authorize inline styles by hash; protect custom 404 responses",
     "security: exclude development files from legacy Jekyll Pages builds",
-    "security: pin browser SDK with SRI, hash inline scripts, block native form fallback, and isolate scanner files",
-    "fix: support recruitment on the official domain; preserve request memos; escape finance entries; enforce live team access"
+    "security: pin browser SDK with SRI, hash inline scripts, block native form fallback, and isolate scanner files"
   ],
-  "commit": "bad42f233fa6b3b7c7aed9e5620599e18bd09be8"
+  "commit": "fdd7dd4539ee7e8dfc314a04b5293db422635b2b"
 }
