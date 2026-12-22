@@ -1,13 +1,14 @@
 {
   "product": "Vocalink-team Official Site",
-  "version": "v2.26.2",
-  "updated": "2026-12-22T01:17:03Z",
+  "version": "v2.27.0",
+  "updated": "2026-12-22T01:37:31Z",
   "versioning": {
     "major": "大規模変更",
     "minor": "機能追加",
     "patch": "軽微な修正"
   },
   "changes": [
+    "feat: 求人ページを本格的な採用ページに作り直し (#16)",
     "style: 公開ページすべてを白基調のデザインに統一 (#15)",
     "style: 公式サイトを白基調のデザインに変更 (#14)",
     "feat: サイトイメージ図に基づくトップページの作り直しと料金一覧ページの追加 (#13)",
@@ -26,8 +27,7 @@
     "fix: support recruitment on the official domain; preserve request memos; escape finance entries; enforce live team access",
     "fix: restore truncated home page sections and correct scope initialization",
     "Update index.html",
-    "Remove electronic signature pages and navigation",
-    "Create CNAME"
+    "Remove electronic signature pages and navigation"
   ],
-  "commit": "f6290b0b26fa792e1891cfd5ddf370d16a9ade44"
+  "commit": "cb8bd99ea266dfa74cd25d48b297edae3a5cf207"
 }
