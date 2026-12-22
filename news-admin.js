@@ -245,11 +245,12 @@ $('articleForm').addEventListener('submit',async e=>{
  setBusy(true);message('保存しています…');
  try{
   const result=currentId
-   ?await sb.from('news_articles').update(payload).eq('id',currentId).eq('updated_at',currentUpdatedAt).is('deleted_at',null).select('id,updated_at').maybeSingle()
-   :await sb.from('news_articles').insert({...payload,created_by:currentUser.id}).select('id,updated_at').single();
+   ?await sb.from('news_articles').update(payload).eq('id',currentId).eq('updated_at',currentUpdatedAt).is('deleted_at',null).select('id,updated_at,published_at').maybeSingle()
+   :await sb.from('news_articles').insert({...payload,created_by:currentUser.id}).select('id,updated_at,published_at').single();
   assertWriteResult(result);
   currentId=result.data.id;currentUpdatedAt=result.data.updated_at;
-  currentArticle={...payload,id:currentId,updated_at:currentUpdatedAt};
+  // The database may adjust published_at (server clock for immediate publishes).
+  currentArticle={...payload,id:currentId,updated_at:currentUpdatedAt,published_at:result.data.published_at??payload.published_at};
   $('formHeading').textContent='記事を編集';setChip(articleState(currentArticle));setDirty(false);
   message(mode==='draft'?'下書きを保存しました':scheduled?'予約投稿を保存しました':'記事を公開しました','success');
   await Promise.all([refresh(),loadHistory(),loadMedia()]);
