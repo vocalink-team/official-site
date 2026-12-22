@@ -1,13 +1,14 @@
 {
   "product": "Vocalink-team Official Site",
-  "version": "v2.30.1",
-  "updated": "2026-12-22T02:41:54Z",
+  "version": "v2.31.0",
+  "updated": "2026-12-22T02:52:58Z",
   "versioning": {
     "major": "大規模変更",
     "minor": "機能追加",
     "patch": "軽微な修正"
   },
   "changes": [
+    "feat: お知らせ投稿画面でカテゴリを新規作成できるようにする (#23)",
     "docs: CLAUDE.mdを追加（作業前提の明文化） (#22)",
     "feat: お知らせ投稿ツールを刷新 (#21)",
     "feat: 管理画面を白基調デザインに刷新 (#20)",
@@ -26,8 +27,7 @@
     "security: route production requests through Turnstile-protected intake (SEC-04)",
     "test: align live NEWS acceptance with pinned SDK and canonical role RPC",
     "integration: retain v2.24.29 protections and align NEWS role checks with canonical RPC",
-    "fix: preserve leading newlines and plain-text rendering in administrator request memos",
-    "security: restrict images and authorize inline styles by hash; protect custom 404 responses"
+    "fix: preserve leading newlines and plain-text rendering in administrator request memos"
   ],
-  "commit": "f7261e749ca95f426c0906dccf62ab00fd6473a6"
+  "commit": "cf23822a38f78bea3dd862683d840451d7c5d2c1"
 }
