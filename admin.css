@@ -119,3 +119,16 @@ tbody tr:hover td{background:#fafbfd}
   .login{padding:24px;margin-top:6vh}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* maintenance preview URLs */
+.pk-form{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:12px;align-items:end;margin-top:16px}
+.pk-form .btn{margin-bottom:14px;justify-content:center}
+.pk-result{margin:4px 0 16px;padding:14px;border:1px solid var(--accent);border-radius:12px;background:var(--accent-soft)}
+.pk-copy{display:flex;gap:8px;align-items:center}
+.pk-copy input{margin:6px 0 0;font-family:var(--mono);font-size:12.5px}
+.pk-copy .btn{margin-top:6px;flex:none}
+.pk-list{display:grid;gap:8px;margin-top:8px}
+.pk-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.pk-info{flex:1;min-width:0;display:grid;gap:2px}
+.pk-info span{font-size:12px;color:var(--muted)}
+@media (max-width:640px){.pk-form{grid-template-columns:1fr}.pk-form .btn{margin-bottom:0}.pk-row{flex-wrap:wrap}}
