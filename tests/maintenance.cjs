@@ -29,3 +29,10 @@ test('maintenance.js reads only the public official-site status and renders text
   assert.ok(!/innerHTML/.test(js), 'message must be rendered with textContent');
   assert.match(js, /persistSession:false/);
 });
+
+test('preview bypass stores only a SHA-256 hash of the key', () => {
+  const js = read('maintenance.js');
+  const m = js.match(/PREVIEW_HASH='([^']*)'/);
+  assert.ok(m && /^[0-9a-f]{64}$/.test(m[1]), 'PREVIEW_HASH must be a SHA-256 hex digest');
+  assert.match(js, /searchParams\.delete\('preview'\)/, 'the key must be removed from the address bar');
+});
