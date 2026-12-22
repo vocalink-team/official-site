@@ -370,3 +370,9 @@ a.link-row:hover{border-color:var(--line-hi);background:var(--panel-hi)}
 .mnt-preview b{color:#8fb0ff;white-space:nowrap}
 .mnt-preview span{opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mnt-preview a{flex:none;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700}
+.mnt-until{margin:18px 0 0;font-weight:700;color:var(--a1,#2457d6)}
+.mnt-notice{position:fixed;left:12px;right:12px;bottom:12px;z-index:900;display:flex;align-items:center;gap:12px;max-width:960px;margin:0 auto;padding:12px 12px 12px 18px;border:1px solid rgba(36,87,214,.25);border-radius:14px;background:#fff;box-shadow:0 18px 40px -20px rgba(10,10,10,.35);font-size:13px;line-height:1.6;color:var(--text,#0a0a0a)}
+.mnt-notice b{flex:none;color:var(--a1,#2457d6)}
+.mnt-notice span{flex:1;min-width:0}
+.mnt-notice button{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:rgba(10,10,10,.06);color:inherit;font-size:16px;cursor:pointer}
+@media (max-width:640px){.mnt-notice{flex-wrap:wrap;gap:4px 10px;font-size:12.5px}.mnt-notice span{order:3;flex-basis:100%}.mnt-notice button{margin-left:auto}}
