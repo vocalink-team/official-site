@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js https://challenges.cloudflare.com 'sha256-6iCSZUjPwDkT/+igPmmQ6aP+zK1TNvy2DiCHHYgReuE='; script-src-attr 'none'; style-src 'self' ; style-src-attr 'none'; img-src 'self' data: blob: https://qvxoxrzvxyyribqjnpkb.supabase.co; font-src 'self' data:; connect-src 'self' https://qvxoxrzvxyyribqjnpkb.supabase.co wss://qvxoxrzvxyyribqjnpkb.supabase.co https://raw.githubusercontent.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; worker-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="version" content="2.25.12">
 <meta name="description" content="VOCALINK-TEAMのお知らせ・最新情報"><title>NEWS | VOCALINK-TEAM</title>
-<meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="site.css?v=2.26.1"><link rel="stylesheet" href="pages.css?v=2.26.1"><meta name="theme-color" content="#f6f7fb"></head><body class="sig sub news-page">
+<meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="site.css?v=2.27.0-mono"><link rel="stylesheet" href="pages.css?v=2.27.0-mono"><meta name="theme-color" content="#ffffff"></head><body class="sig sub news-page">
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="bg-grid" aria-hidden="true"></div>
 <div class="bg-glow g1" aria-hidden="true"></div>
@@ -9,7 +9,7 @@
 <header class="site-header">
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="VOCALINK-TEAM トップへ">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a9e86"/><stop offset=".55" stop-color="#6d5dfc"/><stop offset="1" stop-color="#ec4f98"/></linearGradient></defs><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#lg)" stroke-width="1.5"/><path d="M11 13l6 14 6-14" fill="none" stroke="#0e1220" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 13v14h5" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset=".55" stop-color="#0a0a0a"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient></defs><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#lg)" stroke-width="1.5"/><path d="M11 13l6 14 6-14" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 13v14h5" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <b>VOCALINK<span>-TEAM</span></b>
     </a>
     <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
@@ -32,7 +32,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#lg)" stroke-width="1.5"/><path d="M11 13l6 14 6-14" fill="none" stroke="#0e1220" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 13v14h5" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>VOCALINK<span>-TEAM</span></b></a>
+        <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#lg)" stroke-width="1.5"/><path d="M11 13l6 14 6-14" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 13v14h5" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>VOCALINK<span>-TEAM</span></b></a>
         <p class="footer-note">運営：VOCALINK-TEAM</p>
       </div>
       <div>
@@ -91,5 +91,5 @@ $('searchForm').addEventListener('submit',e=>{e.preventDefault();page=1;void loa
 $('previous').onclick=()=>{if(page>1){page--;void loadNews()}};
 $('next').onclick=()=>{if(page*perPage<total){page++;void loadNews()}};
 await loadCategories();await loadNews();
-</script><script src="site.js?v=2.26.1"></script>
+</script><script src="site.js?v=2.27.0-mono"></script>
 </body></html>
