@@ -18,12 +18,17 @@ const input = {
 
 async function call(options = {}) {
   let handler
-  const calls = { verification: 0, rpc: [] }
+  const calls = { verification: 0, rpc: [], webhook: [] }
   runInNewContext(code, {
-    Deno: { serve: (fn) => { handler = fn }, env: { get: () => 'test-configuration' } },
+    Deno: { serve: (fn) => { handler = fn }, env: { get: (key) => key === 'DISCORD_REQUEST_WEBHOOK_URL' ? options.webhook : 'test-configuration' } },
     Headers, Response, URL, URLSearchParams, TextEncoder, TextDecoder, AbortSignal,
     crypto: require('node:crypto').webcrypto,
     async fetch(url, request) {
+      if (options.webhook && url === options.webhook) {
+        calls.webhook.push(JSON.parse(request.body))
+        if (options.webhookFails) throw new Error('network down')
+        return new Response(null, { status: 204 })
+      }
       assert.equal(url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify')
       assert.equal(request.body.get('response'), 'test-token')
       calls.verification++
@@ -89,4 +94,35 @@ test('SEC-04 maps rate-limit rejection to HTTP 429', async () => {
   const result = await call({ allowed: false })
   assert.equal(result.status, 429)
   assert.equal(result.calls.rpc.length, 1)
+})
+
+const webhook = 'https://discord.example.invalid/api/webhooks/test'
+
+test('staff notification is sent after storing, without personal data or mentions', async () => {
+  const { status, calls } = await call({ webhook, body: {
+    name: 'Secret Person', organization: 'Secret Org', phone: '090-0000-0000', email: 'secret@example.invalid',
+    title: '@everyone サイト制作の相談', urgent: true, budget: '30万円', deadline: '2027-02-01'
+  } })
+  assert.equal(status, 201)
+  assert.equal(calls.webhook.length, 1)
+  const payload = calls.webhook[0]
+  const text = JSON.stringify(payload)
+  for (const secret of ['Secret Person', 'Secret Org', '090-0000-0000', 'secret@example.invalid', '内容']) {
+    assert.equal(text.includes(secret), false, 'notification must not include ' + secret)
+  }
+  assert.deepEqual(payload.allowed_mentions, { parse: [] })
+  assert.match(payload.embeds[0].title, /至急/)
+})
+
+test('a failing notification never fails the submission', async () => {
+  const { status, body, calls } = await call({ webhook, webhookFails: true })
+  assert.equal(status, 201)
+  assert.equal(body.ok, true)
+  assert.equal(calls.webhook.length, 1)
+})
+
+test('no notification without a configured webhook or when the request is rejected', async () => {
+  assert.equal((await call()).calls.webhook.length, 0)
+  assert.equal((await call({ webhook, allowed: false })).calls.webhook.length, 0)
+  assert.equal((await call({ webhook, body: { status: 'completed' } })).calls.webhook.length, 0)
 })
