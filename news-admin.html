@@ -130,7 +130,15 @@
           <div class="eyebrow">SETTINGS</div>
           <h3>記事の設定</h3>
           <label for="category">カテゴリ</label>
-          <select id="category"><option value="">指定なし</option></select>
+          <div class="cat-row"><select id="category"><option value="">指定なし</option></select><button type="button" class="btn small" id="catToggle" aria-expanded="false" aria-controls="catBox">＋ 新規</button></div>
+          <div id="catBox" class="cat-box" hidden>
+            <label for="catName">新しいカテゴリ名</label>
+            <input id="catName" maxlength="40" placeholder="例：メンテナンス">
+            <label for="catSlug">URL用の名前（英小文字・数字・ハイフン）</label>
+            <input id="catSlug" maxlength="60" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" spellcheck="false" placeholder="例：maintenance">
+            <div class="cat-actions"><button type="button" class="btn primary small" id="catAdd">カテゴリを追加</button><button type="button" class="btn ghost small" id="catCancel">キャンセル</button></div>
+            <p id="catMsg" class="msg" role="status" aria-live="polite"></p>
+          </div>
           <label class="switch"><input id="pinned" type="checkbox"><span>重要なお知らせとして先頭に固定</span></label>
           <label for="excerpt">概要（一覧に表示）</label>
           <textarea id="excerpt" maxlength="500" placeholder="一覧やSNSで表示される短い説明（任意）"></textarea>

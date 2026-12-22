@@ -355,3 +355,32 @@ test('スマートフォン幅でも投稿画面に横スクロールが発生�
  const width=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,view:innerWidth}));
  expect(width.scroll).toBeLessThanOrEqual(width.view);
 });
+
+test('管理者は新しいカテゴリを作成し記事に選択できる',async({page})=>{
+ await page.goto('/news-admin.html?mockAdmin=1');
+ await expect(page.locator('#workspace')).toBeVisible();
+ await page.locator('#catToggle').click();
+ await page.locator('#catName').fill('Maintenance Info');
+ await expect(page.locator('#catSlug')).toHaveValue('maintenance-info');
+ await page.getByRole('button',{name:'カテゴリを追加',exact:true}).click();
+ await expect(page.locator('#saveMessage')).toHaveText('カテゴリ「Maintenance Info」を追加しました');
+ await expect(page.locator('#catBox')).toBeHidden();
+ await expect(page.locator('#category option:checked')).toHaveText('Maintenance Info');
+ const write=await page.evaluate(()=>window.__newsWrites.find(w=>w.table==='news_categories'));
+ expect(write.value).toEqual({name:'Maintenance Info',slug:'maintenance-info',sort_order:2,is_active:true});
+});
+
+test('カテゴリ作成は重複と不正なURL用の名前を送信しない',async({page})=>{
+ await page.goto('/news-admin.html?mockAdmin=1');
+ await expect(page.locator('#workspace')).toBeVisible();
+ await page.locator('#catToggle').click();
+ await page.locator('#catName').fill('運営情報');
+ await page.locator('#catSlug').fill('new-slug');
+ await page.getByRole('button',{name:'カテゴリを追加',exact:true}).click();
+ await expect(page.locator('#catMsg')).toHaveText('同じ名前のカテゴリがすでにあります');
+ await page.locator('#catName').fill('新カテゴリ');
+ await page.locator('#catSlug').fill('Bad Slug');
+ await page.getByRole('button',{name:'カテゴリを追加',exact:true}).click();
+ await expect(page.locator('#catMsg')).toContainText('英小文字・数字・ハイフン');
+ expect(await page.evaluate(()=>(window.__newsWrites||[]).filter(w=>w.table==='news_categories').length)).toBe(0);
+});
