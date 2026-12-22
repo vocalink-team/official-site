@@ -26,9 +26,11 @@ CLAUDE.mdに従い、本番での再検証の証拠がそろうまで、各項�
    - 問題：SEC-02で直した古い判定方法（Authのメタデータ `app_metadata.role`）を使っている。
    - 影響が小さい理由：書き込みは呼び出したユーザーの権限で行われ、DB側のポリシー（`security_events_admin_insert`）が現在の管理者判定 `private.is_vocalink_admin()` と `simulation=true` を要求する。そのため、権限のない人が書き込むことはできない。サイトのページからも呼ばれていない。
    - 提案：不要なら削除する（削除は承認事項のため未実施）。
+   - **対応済み（2026-12-22）**：代表者がダッシュボードから削除。事前確認：直近24時間の呼び出し0件、DB関数・リポジトリ（official-site）からの参照なし。削除後のEdge Function一覧に存在しないことを確認した（下記2の `notify-team-application` も同時に削除）。
 2. **`notify-team-application`（v9）も同じ古い判定を使っている**
    - 状況：サイトからは呼ばれておらず、通知先のSecretが未設定なら何も送らない。
    - 提案：削除するか、現在の判定に置き換えるかを判断する。
+   - **対応済み（2026-12-22）**：削除済み。応募の通知は `submit-team-application-secure` 自身が行う（個人情報なし）。
 3. **Security Advisorに今回追加したプレビュー用の関数が表示される**
    - 内容：`check_maintenance_preview` が「匿名で実行できるSECURITY DEFINER関数」としてWARNになっている。
    - 評価：意図した設計で、受け取ったハッシュが有効かどうかを true / false で返すだけ。テーブルの中身は返さない。
@@ -58,3 +60,8 @@ curl -sI https://www.vocalink-team.com/ | grep -iE 'content-security-policy|x-fr
 - SEC-06：対象外。
 
 どの項目を「解決」とするかは代表者が判断する。
+
+## 追記（2026-12-22）
+
+- 旧版の申込API `submit-team-application` と `submit-team-application-v2` も残っているが、どちらも認証なしで呼べる代わりに、常に `410 endpoint_retired` を返すだけの停止済みの実装で、DBに触れない。リスクはないため残している（不要なら削除してよい）。
+- 別システム（社員ポータル、Discordチケットbot）から削除した関数を呼んでいないかは、この作業では確認していない。
