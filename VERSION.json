@@ -1,13 +1,14 @@
 {
   "product": "Vocalink-team Official Site",
-  "version": "v2.35.0",
-  "updated": "2026-12-22T04:07:54Z",
+  "version": "v2.36.0",
+  "updated": "2026-12-22T04:26:31Z",
   "versioning": {
     "major": "大規模変更",
     "minor": "機能追加",
     "patch": "軽微な修正"
   },
   "changes": [
+    "feat: プレビュー用URLを管理画面から発行・失効できるようにする (#32)",
     "feat: プレビュー用URLでメンテナンス中もサイトを確認できるようにする (#31)",
     "feat: メンテナンス中にメンテナンス画面を表示できるようにする (#30)",
     "feat: 実績からVALORANT Tournament Managerを削除 (#29)",
@@ -26,8 +27,7 @@
     "feat: 求人ページを本格的な採用ページに作り直し (#16)",
     "style: 公開ページすべてを白基調のデザインに統一 (#15)",
     "style: 公式サイトを白基調のデザインに変更 (#14)",
-    "feat: サイトイメージ図に基づくトップページの作り直しと料金一覧ページの追加 (#13)",
-    "fix: restore NEWS logo and search contrast and align search controls"
+    "feat: サイトイメージ図に基づくトップページの作り直しと料金一覧ページの追加 (#13)"
   ],
-  "commit": "2d6a4e0eb5af9959150e0ff4c04588099532b972"
+  "commit": "cf244ad09ac7638e2c96758328acd2be3381e00b"
 }
