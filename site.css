@@ -71,7 +71,7 @@ body.sig.loading{overflow:hidden}
 @keyframes pulse{50%{opacity:.3}}
 
 /* hero */
-.hero{min-height:100vh;display:flex;align-items:center;padding:170px 0 110px;position:relative}
+.hero{min-height:100vh;display:flex;align-items:center;padding:170px 0 110px;position:relative;overflow-x:clip}
 .hero-inner{display:grid;grid-template-columns:1fr 380px;gap:60px;align-items:center}
 .kicker{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line-hi);border-radius:999px;background:var(--panel);font:10.5px var(--mono);letter-spacing:.16em;color:#3a3a3a}
 .kicker b{color:var(--a1);font-weight:500}
@@ -275,6 +275,7 @@ a.link-row:hover{border-color:var(--line-hi);background:var(--panel-hi)}
   .nav-links a.nav-account{margin:8px 0 0;text-align:center}
   .hero-inner{grid-template-columns:1fr 300px}
   .scope-wrap{width:300px;height:340px}.scope{width:300px;height:300px}
+  .scope-label.r{right:-20px}
 }
 @media(max-width:860px){
   .wrap{width:calc(100% - 32px)}
