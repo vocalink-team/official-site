@@ -55,7 +55,7 @@
     pts = Array.from({ length: n }, () => ({
       x: Math.random() * w, y: Math.random() * h,
       vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
-      hue: '10,10,10'
+      hue: Math.random() < .5 ? '10,10,10' : '36,87,214'
     }));
   }
   function frame() {
