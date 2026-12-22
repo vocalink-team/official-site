@@ -9,7 +9,7 @@
 <title>VOCALINK-TEAM | CREATE → WHAT'S NEXT</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="vl-ui.css?v=2.25.12">
-<link rel="stylesheet" href="site.css?v=2.25.12">
+<link rel="stylesheet" href="site.css?v=2.26.1">
 <noscript><style>.loader{display:none}.rv{opacity:1;transform:none}.hero h1 .row>span{transform:none}</style></noscript>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
@@ -331,7 +331,7 @@
 </footer>
 
 <script src="request-config.js?v=2.26.1"></script>
-<script src="site.js?v=2.25.12"></script>
+<script src="site.js?v=2.26.1"></script>
 <script>
 const trackEvent=(event_name,target_key=null,source_key=null,metadata={})=>supabaseClient.from('analytics_events').insert({service_key:'official-site',event_name,page_path:location.pathname||'/',target_key,source_key,metadata}).then(()=>{}).catch(()=>{});
 trackEvent('page_view');
