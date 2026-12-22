@@ -1,13 +1,14 @@
 {
   "product": "Vocalink-team Official Site",
-  "version": "v2.30.0",
-  "updated": "2026-12-22T02:25:21Z",
+  "version": "v2.30.1",
+  "updated": "2026-12-22T02:41:54Z",
   "versioning": {
     "major": "大規模変更",
     "minor": "機能追加",
     "patch": "軽微な修正"
   },
   "changes": [
+    "docs: CLAUDE.mdを追加（作業前提の明文化） (#22)",
     "feat: お知らせ投稿ツールを刷新 (#21)",
     "feat: 管理画面を白基調デザインに刷新 (#20)",
     "feat: ローディング・お知らせ・実績・導線の改善と制作フローの追加 (#19)",
@@ -26,8 +27,7 @@
     "test: align live NEWS acceptance with pinned SDK and canonical role RPC",
     "integration: retain v2.24.29 protections and align NEWS role checks with canonical RPC",
     "fix: preserve leading newlines and plain-text rendering in administrator request memos",
-    "security: restrict images and authorize inline styles by hash; protect custom 404 responses",
-    "security: exclude development files from legacy Jekyll Pages builds"
+    "security: restrict images and authorize inline styles by hash; protect custom 404 responses"
   ],
-  "commit": "c6eb4ebd0554738b46dc98d04f9fe1e262dfd9f1"
+  "commit": "f7261e749ca95f426c0906dccf62ab00fd6473a6"
 }
