@@ -19,13 +19,13 @@
 /* forms */
 .sub main label{display:block;color:var(--text);font-size:13px;font-weight:600;margin:20px 0 8px}
 .sub main :is(input,select,textarea){display:block;width:100%;margin-top:8px;padding:13px 14px;border:1px solid var(--line-hi);border-radius:12px;background:#fff;color:var(--text);font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
-.sub main :is(input,select,textarea):focus{border-color:var(--a2);box-shadow:0 0 0 4px rgba(109,93,252,.12)}
+.sub main :is(input,select,textarea):focus{border-color:var(--a2);box-shadow:0 0 0 4px rgba(0,0,0,0.06)}
 .sub main input::placeholder,.sub main textarea::placeholder{color:var(--dim)}
 .sub main textarea{min-height:140px;resize:vertical}
 .sub main input[type=checkbox]{display:inline-block;width:auto;margin:5px 0 0;accent-color:var(--a2)}
 .sub main select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%230e1220' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .sub main button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:13px 22px;border:1px solid transparent;border-radius:999px;background:var(--text);color:#fff;font:600 14px var(--sans);cursor:pointer;transition:background .2s,transform .2s}
-.sub main button:hover:not(:disabled){background:var(--a2);transform:translateY(-1px)}
+.sub main button:hover:not(:disabled){background:#333;transform:translateY(-1px)}
 .sub main button:disabled{opacity:.5;cursor:default}
 .sub .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .sub :is(.consent,.check){display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-weight:400;font-size:13px;line-height:1.7}
@@ -56,7 +56,7 @@
 .request-page .form-step.active{display:block}
 .request-page .form-step h2{margin:0 0 24px;font:11px var(--mono);letter-spacing:.18em;color:var(--a1)}
 .request-page .step-lead{color:var(--muted);font-size:13px;margin:-10px 0 26px}
-.request-page .hint{border-left:2px solid var(--a2);padding:10px 14px;color:var(--muted);font-size:13px;margin:8px 0 24px;background:rgba(109,93,252,.05);border-radius:0 10px 10px 0}
+.request-page .hint{border-left:2px solid var(--a2);padding:10px 14px;color:var(--muted);font-size:13px;margin:8px 0 24px;background:rgba(0,0,0,0.025);border-radius:0 10px 10px 0}
 .request-page .step-actions{display:flex;gap:10px;margin-top:28px}
 .request-page main button{width:100%;margin-top:24px}
 .request-page .step-actions button{margin-top:0}

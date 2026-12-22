@@ -55,7 +55,7 @@
     pts = Array.from({ length: n }, () => ({
       x: Math.random() * w, y: Math.random() * h,
       vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
-      hue: Math.random() < .5 ? '10,158,134' : '109,93,252'
+      hue: '10,10,10'
     }));
   }
   function frame() {
@@ -73,12 +73,12 @@
       for (let j = i + 1; j < pts.length; j++) {
         const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < max) {
-          ctx.strokeStyle = 'rgba(' + a.hue + ',' + (0.16 * (1 - d / max)) + ')';
+          ctx.strokeStyle = 'rgba(' + a.hue + ',' + (0.09 * (1 - d / max)) + ')';
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
-      ctx.fillStyle = 'rgba(' + a.hue + ',.55)';
+      ctx.fillStyle = 'rgba(' + a.hue + ',.35)';
       ctx.beginPath(); ctx.arc(a.x, a.y, 1.2, 0, Math.PI * 2); ctx.fill();
     }
     raf = requestAnimationFrame(frame);
