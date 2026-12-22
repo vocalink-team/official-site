@@ -1,13 +1,14 @@
 {
   "product": "Vocalink-team Official Site",
-  "version": "v2.42.0",
-  "updated": "2026-12-22T19:23:17Z",
+  "version": "v2.42.1",
+  "updated": "2026-12-22T20:29:30Z",
   "versioning": {
     "major": "大規模変更",
     "minor": "機能追加",
     "patch": "軽微な修正"
   },
   "changes": [
+    "アカウント画面の「使えるサービス」から従業員ポータルを外す (#41)",
     "feat: VOCALINK ACCOUNTの登録・ログイン・連携許可画面を追加する (#38)",
     "feat: SNSシェア用のカード（OGP・X）と共有画像を追加 (#40)",
     "feat: トップのレーダー装飾を削除 (#39)",
@@ -26,8 +27,7 @@
     "fix: お知らせ投稿画面の読み込みURLの版数を上げてキャッシュを更新 (#25)",
     "docs: CLAUDE.mdの承認ゲートを更新（マージ・公開は承認不要） (#24)",
     "feat: お知らせ投稿画面でカテゴリを新規作成できるようにする (#23)",
-    "docs: CLAUDE.mdを追加（作業前提の明文化） (#22)",
-    "feat: お知らせ投稿ツールを刷新 (#21)"
+    "docs: CLAUDE.mdを追加（作業前提の明文化） (#22)"
   ],
-  "commit": "ef914b8f8e5db25a216426420bfe6e0f72219b91"
+  "commit": "f2ffacab944ceb5db4f617dbe4e53931e37294f4"
 }
