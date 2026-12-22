@@ -1,4 +1,5 @@
 -- VOCALINK ACCOUNT: apply BEFORE enabling the OAuth 2.1 server on this project.
+-- Applied to production on 2026-12-22 (migration vocalink_account_oauth_scope).
 -- Access tokens issued to connected services (they carry a client_id claim) are
 -- ordinary user tokens. Without this, a token handed to a connected service for an
 -- administrator could read and change contracts, finance, customers and so on.
