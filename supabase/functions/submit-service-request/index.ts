@@ -10,6 +10,45 @@ const limits = {
 const required = ["name", "email", "contact_method", "category", "title", "description"] as const;
 const maxBodyBytes = 131072;
 
+// Best-effort staff notification. Personal data (name, email, phone, organization,
+// free text) stays out of Discord; staff open the admin console for details.
+async function notifyStaff(submission: Record<string, string | boolean | null>) {
+  const webhook = Deno.env.get("DISCORD_REQUEST_WEBHOOK_URL");
+  if (!webhook || !webhook.startsWith("https://")) return;
+  const clip = (value: unknown, max: number) => {
+    const text = String(value ?? "").replace(/\s+/g, " ").trim();
+    return text.length > max ? text.slice(0, max - 1) + "…" : text || "—";
+  };
+  const fields = [
+    { name: "種別", value: clip(submission.category, 100), inline: true },
+    { name: "至急", value: submission.urgent === true ? "はい" : "いいえ", inline: true },
+    { name: "希望納期", value: clip(submission.deadline, 20), inline: true },
+    { name: "予算", value: clip(submission.budget, 100), inline: true },
+    { name: "件名", value: clip(submission.title, 200) },
+  ];
+  try {
+    const res = await fetch(webhook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: "VOCALINK-TEAM 制作依頼通知",
+        allowed_mentions: { parse: [] },
+        embeds: [{
+          title: submission.urgent === true ? "【至急】新しい制作相談が届きました" : "新しい制作相談が届きました",
+          description: "詳細は管理画面の「制作依頼」で確認してください。\nhttps://www.vocalink-team.com/admin.html",
+          color: submission.urgent === true ? 0xc62f3d : 0x2457d6,
+          fields,
+          timestamp: new Date().toISOString(),
+        }],
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) console.error("Staff notification rejected", res.status);
+  } catch (error) {
+    console.error("Staff notification failed", error instanceof Error ? error.name : "error");
+  }
+}
+
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("Origin") ?? "";
   const cors = new Headers({
@@ -114,6 +153,7 @@ Deno.serve(async (req: Request) => {
       return reply(503, { error: "submission_unavailable" });
     }
     if (!data) return reply(429, { error: "rate_limit_exceeded" });
+    await notifyStaff(submission);
     return reply(201, { ok: true });
   } catch {
     return reply(503, { error: "submission_unavailable" });
