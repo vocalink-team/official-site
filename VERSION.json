@@ -1,13 +1,14 @@
 {
   "product": "Vocalink-team Official Site",
-  "version": "v2.27.1",
-  "updated": "2026-12-22T01:42:27Z",
+  "version": "v2.27.2",
+  "updated": "2026-12-22T01:56:31Z",
   "versioning": {
     "major": "大規模変更",
     "minor": "機能追加",
     "patch": "軽微な修正"
   },
   "changes": [
+    "style: モノトーン配色に青1色のアクセントを追加 (#18)",
     "style: サイト全体を白黒のモノトーン配色に変更 (#17)",
     "feat: 求人ページを本格的な採用ページに作り直し (#16)",
     "style: 公開ページすべてを白基調のデザインに統一 (#15)",
@@ -26,8 +27,7 @@
     "security: exclude development files from legacy Jekyll Pages builds",
     "security: pin browser SDK with SRI, hash inline scripts, block native form fallback, and isolate scanner files",
     "fix: support recruitment on the official domain; preserve request memos; escape finance entries; enforce live team access",
-    "fix: restore truncated home page sections and correct scope initialization",
-    "Update index.html"
+    "fix: restore truncated home page sections and correct scope initialization"
   ],
-  "commit": "dd2aab86e8df7f649dcce10e7b4f103e5d8c8241"
+  "commit": "a2b76e63a66aa0847296dfa0f820a43c84f70156"
 }
