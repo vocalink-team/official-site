@@ -179,7 +179,7 @@ test('保存拒否時は入力内容を保持し再試行ボタンを復旧す�
  await page.getByRole('button',{name:'下書き保存',exact:true}).click();
  await expect(page.locator('#saveMessage')).toContainText('TEST_WRITE_DENIED');
  await expect(page.getByRole('button',{name:'下書き保存',exact:true})).toBeEnabled();
- await expect(page.getByRole('button',{name:'公開・予約設定して保存'})).toBeEnabled();
+ await expect(page.locator('#publishBtn')).toBeEnabled();
  await expect(page.locator('#title')).toHaveValue('保存失敗テスト');
  await expect(page.locator('#editor')).toHaveText('失わない本文');
  await expect(page.locator('#archiveBtn')).toBeDisabled();
@@ -191,8 +191,10 @@ test('日本時間の予約日時をUTCへ変換して保存する', async ({pag
  await page.locator('#title').fill('予約テスト');
  await page.locator('#slug').fill('scheduled-test');
  await page.locator('#editor').fill('予約本文');
+ await page.getByText('日時を指定',{exact:true}).click();
  await page.locator('#publishAt').fill('2099-01-02T09:30');
- await page.getByRole('button',{name:'公開・予約設定して保存'}).click();
+ await expect(page.locator('#publishBtn')).toHaveText('予約する');
+ await page.locator('#publishBtn').click();
  await expect(page.locator('#saveMessage')).toHaveText('予約投稿を保存しました');
  const write=await page.evaluate(()=>window.__newsWrites.find(w=>w.table==='news_articles'));
  expect(write.value.status).toBe('published');
@@ -247,7 +249,7 @@ test('保存通信例外の後も本文を保持して再試行できる', async
 
 test('画像転送中は記事切替を止め同じ記事へ紐付ける', async ({page})=>{
  await page.goto('/news-admin.html?mockAdmin=1');
- await page.getByRole('button',{name:'編集',exact:true}).click();
+ await page.locator('#articles .article-row').first().click();
  await page.locator('#imageUpload').setInputFiles({name:'test.png',mimeType:'image/png',buffer:Buffer.from([137,80,78,71])});
  await page.evaluate(()=>window.__holdUpload=true);
  await page.locator('#uploadImage').click();
@@ -266,7 +268,7 @@ test('画像転送中は記事切替を止め同じ記事へ紐付ける', async
 
 test('アーカイブ通信例外は入力を保持し操作を復旧する', async ({page})=>{
  await page.goto('/news-admin.html?mockAdmin=1');
- await page.getByRole('button',{name:'編集',exact:true}).click();
+ await page.locator('#articles .article-row').first().click();
  await page.evaluate(()=>window.__throwWrite=true);
  page.once('dialog',dialog=>dialog.accept());
  await page.locator('#archiveBtn').click();
@@ -278,7 +280,7 @@ test('アーカイブ通信例外は入力を保持し操作を復旧する', as
 
 test('他の管理者が更新した記事は古い内容で保存できない',async({page})=>{
  await page.goto('/news-admin.html?mockAdmin=1');
- await page.getByRole('button',{name:'編集',exact:true}).click();
+ await page.locator('#articles .article-row').first().click();
  await page.locator('#title').fill('自分の未保存の編集');
  await page.evaluate(()=>window.__externalNewsEdit());
  await page.getByRole('button',{name:'下書き保存',exact:true}).click();
@@ -296,7 +298,7 @@ test('他の管理者が更新した記事は古い内容で保存できない',
 
 test('他の管理者が更新した記事を古い画面からアーカイブできない',async({page})=>{
  await page.goto('/news-admin.html?mockAdmin=1');
- await page.getByRole('button',{name:'編集',exact:true}).click();
+ await page.locator('#articles .article-row').first().click();
  await page.evaluate(()=>window.__externalNewsEdit());
  page.once('dialog',dialog=>dialog.accept());
  await page.locator('#archiveBtn').click();
@@ -309,7 +311,7 @@ test('他の管理者が更新した記事を古い画面からアーカイブ�
 
 test('保存成功後は返却された更新日時で続けて編集できる',async({page})=>{
  await page.goto('/news-admin.html?mockAdmin=1');
- await page.getByRole('button',{name:'編集',exact:true}).click();
+ await page.locator('#articles .article-row').first().click();
  await page.locator('#title').fill('一回目');
  await page.getByRole('button',{name:'下書き保存',exact:true}).click();
  await expect(page.locator('#saveMessage')).toHaveText('下書きを保存しました');
@@ -326,4 +328,30 @@ test('失効した管理者メタデータでも正規ロールが拒否なら�
  await page.goto('/news-admin.html?mockAdmin&mockRevoked');
  await expect(page.locator('#workspace')).toBeHidden();
  await expect(page.locator('#login')).toBeVisible();
+});
+
+test('今すぐ公開は公開状態で保存し一覧の状態表示を更新する',async({page})=>{
+ await page.goto('/news-admin.html?mockAdmin=1');
+ await expect(page.locator('#workspace')).toBeVisible();
+ await page.locator('#title').fill('即時公開テスト');
+ await page.locator('#editor').fill('即時公開の本文');
+ await expect(page.locator('#slug')).toHaveValue(/^news-\d{8}-[a-z0-9]+$/);
+ await page.getByRole('button',{name:'公開する',exact:true}).click();
+ await expect(page.locator('#saveMessage')).toHaveText('記事を公開しました');
+ const write=await page.evaluate(()=>window.__newsWrites.find(w=>w.table==='news_articles'));
+ expect(write.value.status).toBe('published');
+ expect(write.value.scheduled_at).toBeNull();
+ await expect(page.locator('#stateChip')).toHaveText('公開中');
+ await page.locator('[data-filter=live]').click();
+ await expect(page.locator('#articles .article-row')).toHaveCount(2);
+ await page.locator('[data-filter=draft]').click();
+ await expect(page.locator('#articles')).toContainText('該当する記事はありません');
+});
+
+test('スマートフォン幅でも投稿画面に横スクロールが発生しない',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/news-admin.html?mockAdmin=1');
+ await expect(page.locator('#workspace')).toBeVisible();
+ const width=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,view:innerWidth}));
+ expect(width.scroll).toBeLessThanOrEqual(width.view);
 });
