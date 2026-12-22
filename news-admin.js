@@ -122,13 +122,49 @@ async function refresh(){
  articles=data||[];renderList();
 }
 async function loadCategories(){
- const {data,error}=await sb.from('news_categories').select('id,name').order('sort_order');
+ const {data,error}=await sb.from('news_categories').select('id,name,slug,sort_order').order('sort_order');
  if(error){message('カテゴリの取得に失敗しました: '+error.message,'error');return}
  categories=data||[];const keep=$('category').value;
  $('category').replaceChildren(new Option('指定なし',''));
  for(const c of categories)$('category').append(new Option(c.name,c.id));
  $('category').value=keep;
 }
+
+/* ---------- categories ---------- */
+const catSlugOk=v=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v);
+function catSlugFrom(name){
+ const ascii=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+ return ascii||'category-'+Math.random().toString(36).slice(2,6);
+}
+let catSlugTouched=false;
+function openCatBox(open){
+ $('catBox').hidden=!open;$('catToggle').setAttribute('aria-expanded',String(open));
+ if(open){$('catName').value='';$('catSlug').value='';$('catMsg').textContent='';$('catMsg').className='msg';catSlugTouched=false;$('catName').focus()}
+}
+$('catToggle').addEventListener('click',()=>openCatBox($('catBox').hidden));
+$('catCancel').addEventListener('click',()=>openCatBox(false));
+$('catName').addEventListener('input',()=>{if(!catSlugTouched)$('catSlug').value=$('catName').value.trim()?catSlugFrom($('catName').value.trim()):''});
+$('catSlug').addEventListener('input',()=>{catSlugTouched=true});
+for(const id of ['catName','catSlug'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('catAdd').click()}});
+$('catAdd').addEventListener('click',async()=>{
+ if(busy||!currentUser)return;
+ const name=$('catName').value.trim(),slug=$('catSlug').value.trim();
+ const say=(t,kind='')=>{$('catMsg').textContent=t;$('catMsg').className='msg '+kind};
+ if(!name){say('カテゴリ名を入力してください','error');$('catName').focus();return}
+ if(!catSlugOk(slug)){say('URL用の名前は英小文字・数字・ハイフンで入力してください','error');$('catSlug').focus();return}
+ if(categories.some(c=>c.name.trim().toLowerCase()===name.toLowerCase())){say('同じ名前のカテゴリがすでにあります','error');return}
+ if(categories.some(c=>c.slug===slug)){say('このURL用の名前はすでに使われています','error');return}
+ const sort_order=categories.reduce((m,c)=>Math.max(m,Number(c.sort_order)||0),0)+1;
+ setBusy(true);say('追加しています…');
+ try{
+  const {data,error}=await sb.from('news_categories').insert({name,slug,sort_order,is_active:true}).select('id,name,slug,sort_order').single();
+  if(error)throw error;if(!data)throw Error('追加結果を確認できませんでした');
+  await loadCategories();
+  $('category').value=data.id;setDirty(true);
+  openCatBox(false);message('カテゴリ「'+data.name+'」を追加しました','success');
+ }catch(err){say(err.code==='23505'?'このURL用の名前はすでに使われています':'追加に失敗しました: '+(err.message||'不明なエラー'),'error')}
+ finally{setBusy(false)}
+});
 
 /* ---------- auth ---------- */
 async function checkAuth(){
