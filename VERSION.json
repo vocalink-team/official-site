@@ -1,13 +1,14 @@
 {
   "product": "Vocalink-team Official Site",
-  "version": "v2.31.1",
-  "updated": "2026-12-22T02:53:54Z",
+  "version": "v2.31.2",
+  "updated": "2026-12-22T02:58:09Z",
   "versioning": {
     "major": "大規模変更",
     "minor": "機能追加",
     "patch": "軽微な修正"
   },
   "changes": [
+    "fix: お知らせ投稿画面の読み込みURLの版数を上げてキャッシュを更新 (#25)",
     "docs: CLAUDE.mdの承認ゲートを更新（マージ・公開は承認不要） (#24)",
     "feat: お知らせ投稿画面でカテゴリを新規作成できるようにする (#23)",
     "docs: CLAUDE.mdを追加（作業前提の明文化） (#22)",
@@ -26,8 +27,7 @@
     "style: use borderless NEWS articles with single dividers between entries",
     "integration: retain the production Turnstile-protected request intake alongside NEWS-001",
     "security: route production requests through Turnstile-protected intake (SEC-04)",
-    "test: align live NEWS acceptance with pinned SDK and canonical role RPC",
-    "integration: retain v2.24.29 protections and align NEWS role checks with canonical RPC"
+    "test: align live NEWS acceptance with pinned SDK and canonical role RPC"
   ],
-  "commit": "76f0fb458416d9240ade2046e36dd065caaa1e22"
+  "commit": "82a7af7339408b874ab3691b9c2f1f312d3c2bfe"
 }
