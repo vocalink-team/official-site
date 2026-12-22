@@ -25,7 +25,7 @@ test('status page and admin tools are never covered by the maintenance screen', 
 
 test('maintenance.js reads only the public official-site status and renders text safely', () => {
   const js = read('maintenance.js');
-  assert.match(js, /from\('service_statuses'\)\.select\('status,message'\)\.eq\('service_key','official-site'\)/);
+  assert.match(js, /from\('service_statuses'\)\.select\('\*'\)\.eq\('service_key','official-site'\)/);
   assert.ok(!/innerHTML/.test(js), 'message must be rendered with textContent');
   assert.match(js, /persistSession:false/);
 });
@@ -44,4 +44,13 @@ test('preview key table is admin-only and the anon check returns only a boolean'
   for (const op of ['select','insert','update']) assert.match(sql, new RegExp('for ' + op + ' to authenticated[^;]*private\\.is_vocalink_admin\\(\\)'));
   assert.match(sql, /check_maintenance_preview\(p_hash text\)\s*returns boolean/);
   assert.match(sql, /grant execute on function public\.check_maintenance_preview\(text\) to anon, authenticated/);
+});
+
+test('scheduled maintenance window columns are guarded by a CHECK constraint', () => {
+  const sql = read('supabase/sql/service_status_maintenance_window.sql');
+  assert.match(sql, /add column if not exists maintenance_starts_at timestamptz/);
+  assert.match(sql, /add column if not exists maintenance_ends_at timestamptz/);
+  assert.match(sql, /maintenance_ends_at > maintenance_starts_at/);
+  const js = read('maintenance.js');
+  assert.match(js, /row\.status==='maintenance'\|\|inWindow/, 'manual maintenance must always win');
 });

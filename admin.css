@@ -132,3 +132,10 @@ tbody tr:hover td{background:#fafbfd}
 .pk-info{flex:1;min-width:0;display:grid;gap:2px}
 .pk-info span{font-size:12px;color:var(--muted)}
 @media (max-width:640px){.pk-form{grid-template-columns:1fr}.pk-form .btn{margin-bottom:0}.pk-row{flex-wrap:wrap}}
+
+/* scheduled maintenance */
+.svc-window{margin:4px 0 14px;padding:14px;border:1px dashed var(--line-hi);border-radius:12px;background:var(--panel2)}
+.svc-window .msg{margin:6px 0 10px}
+.svc-window-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc-window input{margin-bottom:8px}
+@media (max-width:640px){.svc-window-grid{grid-template-columns:1fr}}
