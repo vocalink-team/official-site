@@ -1,13 +1,14 @@
 {
   "product": "Vocalink-team Official Site",
-  "version": "v2.32.1",
-  "updated": "2026-12-22T03:41:09Z",
+  "version": "v2.32.2",
+  "updated": "2026-12-22T03:47:04Z",
   "versioning": {
     "major": "大規模変更",
     "minor": "機能追加",
     "patch": "軽微な修正"
   },
   "changes": [
+    "fix: トップの「最新のお知らせ」に最新の1件だけを表示する (#28)",
     "fix: 管理画面のバージョン管理を現存するリポジトリだけにする (#27)",
     "feat: 「今すぐ公開」の公開時刻をサーバー時刻で決める (#26)",
     "fix: お知らせ投稿画面の読み込みURLの版数を上げてキャッシュを更新 (#25)",
@@ -26,8 +27,7 @@
     "fix: restore NEWS logo and search contrast and align search controls",
     "style: share official-site navigation and typography with public NEWS",
     "style: simplify the public NEWS list and detail pages",
-    "style: use borderless NEWS articles with single dividers between entries",
-    "integration: retain the production Turnstile-protected request intake alongside NEWS-001"
+    "style: use borderless NEWS articles with single dividers between entries"
   ],
-  "commit": "29270d15cc0f6c226467b8b3f83f5709a266d400"
+  "commit": "9ca57204916b3eb4f5c12c04eef923007031df75"
 }
