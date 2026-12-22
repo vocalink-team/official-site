@@ -1,13 +1,14 @@
 {
   "product": "Vocalink-team Official Site",
-  "version": "v2.32.2",
-  "updated": "2026-12-22T03:47:04Z",
+  "version": "v2.33.0",
+  "updated": "2026-12-22T03:53:14Z",
   "versioning": {
     "major": "大規模変更",
     "minor": "機能追加",
     "patch": "軽微な修正"
   },
   "changes": [
+    "feat: 実績からVALORANT Tournament Managerを削除 (#29)",
     "fix: トップの「最新のお知らせ」に最新の1件だけを表示する (#28)",
     "fix: 管理画面のバージョン管理を現存するリポジトリだけにする (#27)",
     "feat: 「今すぐ公開」の公開時刻をサーバー時刻で決める (#26)",
@@ -26,8 +27,7 @@
     "feat: サイトイメージ図に基づくトップページの作り直しと料金一覧ページの追加 (#13)",
     "fix: restore NEWS logo and search contrast and align search controls",
     "style: share official-site navigation and typography with public NEWS",
-    "style: simplify the public NEWS list and detail pages",
-    "style: use borderless NEWS articles with single dividers between entries"
+    "style: simplify the public NEWS list and detail pages"
   ],
-  "commit": "9ca57204916b3eb4f5c12c04eef923007031df75"
+  "commit": "7b354b26ea9b07e5f952f8f06f87751a20234856"
 }
