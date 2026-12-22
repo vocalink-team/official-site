@@ -3,6 +3,39 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const allowedOrigins = new Set(["https://www.vocalink-team.com", "https://vocalink-team.github.io"]);
 const text = (v: unknown, max: number) => typeof v === "string" ? v.trim().slice(0, max) : "";
+
+// Best-effort staff notification, same policy as service requests: no name, email,
+// Discord ID or free text in Discord, mentions disabled, details in the admin console.
+// Uses the recruitment webhook if set, otherwise the service-request one.
+async function notifyStaff(application: { id: string; created_at: string; role: string }) {
+  const webhook = Deno.env.get("DISCORD_APPLICATION_WEBHOOK_URL") || Deno.env.get("DISCORD_REQUEST_WEBHOOK_URL");
+  if (!webhook || !webhook.startsWith("https://")) return;
+  const role = application.role.replace(/\s+/g, " ").trim();
+  try {
+    const res = await fetch(webhook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: "VOCALINK-TEAM 採用通知",
+        allowed_mentions: { parse: [] },
+        embeds: [{
+          title: "新しい応募が届きました",
+          description: "詳細は管理画面の「求人・応募」で確認してください。\nhttps://www.vocalink-team.com/admin.html",
+          color: 0x2457d6,
+          fields: [
+            { name: "希望ポジション", value: (role.length > 100 ? role.slice(0, 99) + "…" : role) || "—", inline: true },
+            { name: "応募ID", value: String(application.id), inline: true },
+          ],
+          timestamp: application.created_at || new Date().toISOString(),
+        }],
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) console.error("Staff notification rejected", res.status);
+  } catch (e) {
+    console.error("webhook delivery failed", e instanceof Error ? e.name : "error");
+  }
+}
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin") || "";
   const allowedOrigin = allowedOrigins.has(origin);
@@ -55,12 +88,9 @@ Deno.serve(async (req: Request) => {
     if (limitError) { console.error("rate limit unavailable", limitError.code); return reply(503, { error: "rate_limit_unavailable" }); }
     if (allowed !== true) return reply(429, { error: "rate_limit_exceeded" });
     const application = { name, email, discord: text(body.discord, 100) || null, age, role, experience: text(body.experience, 3000) || null, portfolio_url: text(body.portfolio_url, 500) || null, motivation, availability: text(body.availability, 2000) || null, consent: true };
-    const { data, error } = await db.from("team_applications").insert(application).select("id,created_at,name,email,role").single();
+    const { data, error } = await db.from("team_applications").insert(application).select("id,created_at,role").single();
     if (error) throw error;
-    const webhook = Deno.env.get("DISCORD_APPLICATION_WEBHOOK_URL");
-    if (webhook) {
-      try { await fetch(webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: "VOCALINK-TEAM 採用通知", embeds: [{ title: "新しい応募", fields: [{ name: "氏名", value: data.name }, { name: "希望ポジション", value: data.role }, { name: "メール", value: data.email }, { name: "応募ID", value: data.id }], timestamp: data.created_at }] }), signal: AbortSignal.timeout(5000) }); } catch (e) { console.error("webhook delivery failed", e instanceof Error ? e.name : "error"); }
-    }
+    await notifyStaff(data);
     return reply(200, { ok: true, application_id: data.id });
   } catch (e) { console.error("application insert failed", e instanceof Error ? e.name : "error"); return reply(500, { error: "submission_failed" }); }
 });
