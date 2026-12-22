@@ -1,0 +1,33 @@
+// VOCALINK ACCOUNT wiring that must not regress.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+const js = read('account.js'), html = read('account.html');
+
+test('account page stays reachable during maintenance, because other services sign in through it', () => {
+  assert.ok(!html.includes('maintenance.js'));
+});
+test('account page refuses to run in a frame before creating a client', () => {
+  const guard = js.indexOf('window.top !== window.self');
+  assert.ok(guard > -1 && guard < js.indexOf('createClient('));
+});
+test('names from the server are rendered as text', () => {
+  assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|document\.write/);
+});
+test('every element the script looks up exists in the page', () => {
+  for (const [, id] of js.matchAll(/byId\('([\w-]+)'\)/g)) {
+    if (id !== 'view-') assert.ok(html.includes('id="' + id + '"'), id);
+  }
+});
+test('tokens issued to connected services never resolve to an official role', () => {
+  const sql = read('supabase/sql/vocalink_account_oauth_scope.sql');
+  const block = sql.indexOf("if auth.jwt()->>'client_id' is not null then return null; end if;");
+  assert.ok(block > -1 && block < sql.indexOf('from public.team_members'));
+});
+test('every page with the contact button in its header also links to the account page', () => {
+  const pages = fs.readdirSync(path.join(__dirname, '..')).filter(n => n.endsWith('.html') && read(n).includes('class="nav-cta"'));
+  assert.ok(pages.length >= 14);
+  for (const page of pages) assert.match(read(page), /class="nav-cta"[^\n]*\n\s*<a class="nav-account" href="\/?account\.html"/, page);
+});

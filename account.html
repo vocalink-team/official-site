@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js https://challenges.cloudflare.com ; script-src-attr 'none'; style-src 'self' ; style-src-attr 'none'; img-src 'self' data: blob: https://qvxoxrzvxyyribqjnpkb.supabase.co; font-src 'self' data:; connect-src 'self' https://qvxoxrzvxyyribqjnpkb.supabase.co wss://qvxoxrzvxyyribqjnpkb.supabase.co https://raw.githubusercontent.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; worker-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="version" content="2.40.0">
+<meta name="robots" content="noindex">
+<meta name="description" content="VOCALINK-TEAMのサービスを1つのアカウントで利用するためのページです。">
+<meta name="theme-color" content="#ffffff">
+<title>VOCALINK ACCOUNT | VOCALINK-TEAM</title>
+<link rel="stylesheet" href="site.css?v=2.42.0-account">
+<link rel="stylesheet" href="pages.css?v=2.27.2-ux">
+<link rel="stylesheet" href="account.css?v=2.40.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body class="sig sub account-page">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow g1" aria-hidden="true"></div>
+<div class="bg-glow g2" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="VOCALINK-TEAM トップへ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2457d6"/><stop offset=".55" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6"/></linearGradient></defs><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#lg)" stroke-width="1.5"/><path d="M11 13l6 14 6-14" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 13v14h5" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>VOCALINK<span>-TEAM</span></b>
+    </a>
+    <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="主要ナビゲーション">
+      <a href="index.html#service">事業・サービス紹介</a>
+      <a href="pricing.html">料金一覧</a>
+      <a href="recruit.html">求人一覧</a>
+      <a href="index.html#company">運営情報</a>
+      <a href="index.html#news">お知らせ</a>
+      <a class="opt small" href="index.html#policies">規約・ポリシー</a>
+      <a class="nav-cta" href="request.html">お問い合わせ</a>
+      <a class="nav-account" href="account.html" aria-current="page">ログイン / 新規登録</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<div class="eyebrow">VOCALINK ACCOUNT</div>
+<h1>アカウント<span>.</span></h1>
+<p class="intro">VOCALINK-TEAMのサービスを、1つのアカウントで利用できます。</p>
+<noscript><p>この画面を利用するにはJavaScriptを有効にしてください。</p></noscript>
+<p id="notice" class="notice" role="status"></p>
+
+<section id="view-login" class="account-panel" aria-labelledby="login-heading" hidden>
+<h2 id="login-heading">ログイン</h2>
+<form id="login-form">
+<label for="login-email">メールアドレス</label>
+<input id="login-email" type="email" autocomplete="username" maxlength="254" required>
+<label for="login-password">パスワード</label>
+<input id="login-password" type="password" autocomplete="current-password" required>
+<button type="submit">ログイン</button>
+</form>
+<div class="account-links">
+<button type="button" class="link" data-view="signup">アカウントを新しく作る</button>
+<button type="button" class="link" data-view="forgot">パスワードを忘れた場合</button>
+</div>
+</section>
+
+<section id="view-signup" class="account-panel" aria-labelledby="signup-heading" hidden>
+<h2 id="signup-heading">アカウントを作る</h2>
+<form id="signup-form">
+<label for="signup-name">表示名</label>
+<input id="signup-name" type="text" autocomplete="nickname" maxlength="50" required>
+<label for="signup-email">メールアドレス</label>
+<input id="signup-email" type="email" autocomplete="username" maxlength="254" required>
+<label for="signup-password">パスワード（12文字以上）</label>
+<input id="signup-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+<label class="consent"><input id="signup-consent" type="checkbox" required><span><a href="terms.html" target="_blank" rel="noopener">利用規約</a>と<a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します</span></label>
+<button type="submit">アカウントを作る</button>
+</form>
+<div class="account-links"><button type="button" class="link" data-view="login">ログイン画面へ戻る</button></div>
+</section>
+
+<section id="view-forgot" class="account-panel" aria-labelledby="forgot-heading" hidden>
+<h2 id="forgot-heading">パスワードの再設定</h2>
+<form id="forgot-form">
+<label for="forgot-email">メールアドレス</label>
+<input id="forgot-email" type="email" autocomplete="username" maxlength="254" required>
+<button type="submit">再設定メールを送る</button>
+</form>
+<div class="account-links"><button type="button" class="link" data-view="login">ログイン画面へ戻る</button></div>
+</section>
+
+<section id="view-recovery" class="account-panel" aria-labelledby="recovery-heading" hidden>
+<h2 id="recovery-heading">新しいパスワードを設定</h2>
+<form id="recovery-form">
+<label for="recovery-password">新しいパスワード（12文字以上）</label>
+<input id="recovery-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+<label for="recovery-repeat">新しいパスワード（確認）</label>
+<input id="recovery-repeat" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+<button type="submit">パスワードを設定</button>
+</form>
+</section>
+
+<section id="view-consent" class="account-panel" aria-labelledby="consent-heading" hidden>
+<h2 id="consent-heading"><span id="consent-client"></span> へのログイン</h2>
+<p><strong id="consent-email"></strong> としてログインします。次の情報を連携先に渡します。</p>
+<ul id="consent-scopes"></ul>
+<p class="account-meta">連携先：<span id="consent-host"></span></p>
+<div class="account-actions">
+<button type="button" id="consent-approve">許可してログイン</button>
+<button type="button" id="consent-deny" class="sub-button">キャンセル</button>
+</div>
+<div class="account-links"><button type="button" class="link" id="consent-switch">別のアカウントを使う</button></div>
+</section>
+
+<div id="view-home" hidden>
+<section class="account-panel" aria-labelledby="profile-heading">
+<h2 id="profile-heading">プロフィール</h2>
+<p class="account-meta" id="home-email"></p>
+<form id="profile-form">
+<label for="profile-name">表示名</label>
+<input id="profile-name" type="text" autocomplete="nickname" maxlength="50" required>
+<button type="submit">保存</button>
+</form>
+<div class="account-links"><button type="button" class="link" id="logout">ログアウト</button></div>
+</section>
+<section class="account-panel" aria-labelledby="services-heading">
+<h2 id="services-heading">使えるサービス</h2>
+<ul class="service-list">
+<li><a href="https://portal.vocalink-team.com/">従業員ポータル</a><span>所属メンバー用。運営が登録した人だけが使えます。</span></li>
+<li id="service-admin" hidden><a href="admin.html">公式サイトの管理画面</a><span>管理者用</span></li>
+</ul>
+</section>
+<section class="account-panel" aria-labelledby="grants-heading">
+<h2 id="grants-heading">連携中のサービス</h2>
+<p id="grants-status" class="account-meta" role="status"></p>
+<ul id="grants" class="service-list"></ul>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#lg)" stroke-width="1.5"/><path d="M11 13l6 14 6-14" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 13v14h5" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>VOCALINK<span>-TEAM</span></b></a>
+        <p class="footer-note">運営：VOCALINK-TEAM</p>
+      </div>
+      <div>
+        <h4>規約・ポリシー</h4>
+        <ul><li><a href="terms.html">利用規約</a></li><li><a href="privacy.html">プライバシーポリシー</a></li><li><a href="commercial-law.html">特定商取引法に基づく表記</a></li></ul>
+      </div>
+      <div>
+        <h4>求人一覧</h4>
+        <ul><li><a href="recruit.html">求人一覧</a></li><li><a href="recruit.html">求人応募</a></li></ul>
+      </div>
+      <div>
+        <h4>お問い合わせ</h4>
+        <ul><li><a href="request.html">お問い合わせ</a></li><li><a href="request.html">制作依頼</a></li><li><a href="pricing.html">料金一覧</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 VOCALINK-TEAM</span>
+      <span><a href="status.html">STATUS</a> · <a href="sitemap.html">SITEMAP</a></span>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+<script src="account.js?v=2.40.0"></script>
+<script src="site.js?v=2.27.2-ux"></script>
+</body>
+</html>

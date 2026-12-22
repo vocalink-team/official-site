@@ -1,0 +1,21 @@
+/* VOCALINK ACCOUNT (account.html): additions on top of site.css / pages.css */
+.account-page [hidden]{display:none!important}
+.account-page .account-panel{max-width:560px;margin-top:24px;padding:34px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow)}
+.account-page .account-panel h2{margin:0 0 12px;overflow-wrap:anywhere}
+.account-page form>button{width:100%;margin-top:24px}
+.account-page label.consent{display:flex;margin-top:20px}
+.account-page .notice{max-width:560px;margin:24px 0 0;padding:13px 16px;border-radius:12px;background:var(--a-soft);color:var(--text);font-size:14px}
+.account-page .notice:empty{display:none}
+.account-page .notice.error{background:#fdecef;color:#a3213f}
+.account-page .account-meta{margin:0;font-size:13px;overflow-wrap:anywhere}
+.account-page .account-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px}
+.account-page main button.link{min-height:44px;padding:0;border:0;background:none;color:var(--a2);font-size:13px}
+.account-page main button.link:hover:not(:disabled){background:none;text-decoration:underline;transform:none}
+.account-page .account-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.account-page main button.sub-button{border-color:var(--line-hi);background:#fff;color:var(--text)}
+.account-page main button.sub-button:hover:not(:disabled){background:#fff;border-color:var(--text)}
+.account-page .service-list{list-style:none;margin:12px 0 0;padding:0}
+.account-page .service-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.account-page .service-list li a{font-weight:600}
+.account-page .service-list li span{font-size:13px}
+@media(max-width:560px){.account-page .account-panel{padding:24px 20px}.account-page .account-actions button{width:100%}}
