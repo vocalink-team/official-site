@@ -11,15 +11,13 @@ test('home retains every navigation destination and a complete footer', () => {
   assert.doesNotMatch(home, /&sourc\s*\n/);
   for (const m of home.matchAll(/href="#([^"\s]+)"/g)) assert.ok(home.includes('id="'+m[1]+'"'), m[1]);
 });
-test('home initialization registers load and scope handlers without throwing', () => {
+test('home initialization registers the load handler without throwing', () => {
   const scripts = [...home.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
   const events = {}, nodes = {};
-  for (const id of ['loader','loaderProgress','loaderPercent','scopeWrap','scope','aimX','aimY']) nodes[id] = {style:{},classList:{add(){}},addEventListener(k,fn){this[k]=fn},getBoundingClientRect(){return {left:0,top:0,width:400}}};
+  for (const id of ['loader','loaderProgress','loaderPercent']) nodes[id] = {style:{},classList:{add(){}},addEventListener(k,fn){this[k]=fn},getBoundingClientRect(){return {left:0,top:0,width:400}}};
   vm.runInNewContext(scripts.find(m=>m[1].includes("const loader=document.getElementById('loader')"))[1], {document:{getElementById:id=>nodes[id],body:{classList:{remove(){}}}},window:{addEventListener:(k,fn)=>events[k]=fn},setTimeout(){},Math});
   assert.equal(typeof events.load,'function');
-  assert.equal(typeof nodes.scopeWrap.pointermove,'function');
-  nodes.scopeWrap.pointermove({clientX:250,clientY:200});
-  assert.match(nodes.scope.style.transform,/translate/);
+  assert.doesNotMatch(home, /scopeWrap|aimX|SIGNAL \/ READY/, 'the hero HUD was removed');
 });
 function inlineScripts(file){return [...fs.readFileSync(path.join(root,file),'utf8').matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]);}
 test('finance ledger renders hostile DB strings as text',async()=>{
