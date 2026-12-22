@@ -30,9 +30,18 @@ test('maintenance.js reads only the public official-site status and renders text
   assert.match(js, /persistSession:false/);
 });
 
-test('preview bypass stores only a SHA-256 hash of the key', () => {
+test('preview keys are checked with the database, never embedded in the page', () => {
   const js = read('maintenance.js');
-  const m = js.match(/PREVIEW_HASH='([^']*)'/);
-  assert.ok(m && /^[0-9a-f]{64}$/.test(m[1]), 'PREVIEW_HASH must be a SHA-256 hex digest');
+  assert.ok(!/[0-9a-f]{64}/.test(js), 'no key hash may be hard-coded');
+  assert.match(js, /rpc\('check_maintenance_preview',\{p_hash:h\}\)/);
   assert.match(js, /searchParams\.delete\('preview'\)/, 'the key must be removed from the address bar');
+});
+
+test('preview key table is admin-only and the anon check returns only a boolean', () => {
+  const sql = read('supabase/sql/maintenance_preview_keys.sql');
+  assert.match(sql, /enable row level security/);
+  assert.match(sql, /revoke all on public\.maintenance_preview_keys from public, anon, authenticated/);
+  for (const op of ['select','insert','update']) assert.match(sql, new RegExp('for ' + op + ' to authenticated[^;]*private\\.is_vocalink_admin\\(\\)'));
+  assert.match(sql, /check_maintenance_preview\(p_hash text\)\s*returns boolean/);
+  assert.match(sql, /grant execute on function public\.check_maintenance_preview\(text\) to anon, authenticated/);
 });

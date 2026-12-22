@@ -3,17 +3,27 @@
 // Reads the public service_statuses row (anon SELECT, same as status.html).
 // Fails open: if the status cannot be read, the page stays usable.
 //
-// Preview: opening any public page with ?preview=<key> lets that browser see
-// the real site during maintenance for 7 days (?preview=off ends it). Only the
-// SHA-256 of the key is stored here. This skips a client-side screen; it is
-// not access control, the pages themselves stay public.
+// Preview: admins issue and revoke preview URLs in admin.html (サービス提供状況).
+// Opening a public page with ?preview=<key> lets that browser see the real site
+// during maintenance; ?preview=off ends it. The browser keeps only the SHA-256
+// of the key and re-checks it with check_maintenance_preview() on each page
+// load during maintenance, so expiry and revocation apply at once. This skips a
+// client-side screen; it is not access control, the pages stay public.
 (function(){
   'use strict';
-  var KEY='vl-maintenance',PREVIEW='vl-preview',PREVIEW_DAYS=7;
-  var PREVIEW_HASH='ef9644a367a52588a9e1f87f3714a7b02b2da51ddcdf30ec5a568d18efe4d3c4';
-  var overlay=null,badge=null;
+  var KEY='vl-maintenance',PREVIEW='vl-preview';
+  var overlay=null,badge=null,sb=null;
 
-  function previewActive(){try{var p=JSON.parse(localStorage.getItem(PREVIEW)||'null');return !!p&&p.h===PREVIEW_HASH&&p.exp>Date.now()}catch(e){return false}}
+  function previewHash(){try{var p=JSON.parse(localStorage.getItem(PREVIEW)||'null');return p&&/^[0-9a-f]{64}$/.test(p.h)?p.h:null}catch(e){return null}}
+  function setPreview(h){try{h?localStorage.setItem(PREVIEW,JSON.stringify({h:h})):localStorage.removeItem(PREVIEW)}catch(e){}}
+  function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,reject){setTimeout(function(){reject(new Error('timeout'))},ms)})])}
+  // true / false from the database; null when it cannot be asked.
+  function verify(h){
+    if(!sb||!h)return Promise.resolve(null);
+    return withTimeout(sb.rpc('check_maintenance_preview',{p_hash:h}),5000)
+      .then(function(r){return r.error?null:r.data===true})
+      .catch(function(){return null});
+  }
   function sha256(text){
     if(!window.crypto||!crypto.subtle||!window.TextEncoder)return Promise.resolve('');
     return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(function(buf){
@@ -26,10 +36,8 @@
     var key=null;try{key=new URLSearchParams(location.search).get('preview')}catch(e){}
     if(key===null)return Promise.resolve();
     dropParam();
-    if(key==='off'){try{localStorage.removeItem(PREVIEW)}catch(e){}return Promise.resolve()}
-    return sha256(key).then(function(h){
-      if(h===PREVIEW_HASH){try{localStorage.setItem(PREVIEW,JSON.stringify({h:h,exp:Date.now()+PREVIEW_DAYS*864e5}))}catch(e){}}
-    }).catch(function(){});
+    if(key==='off'){setPreview(null);return Promise.resolve()}
+    return sha256(key).then(function(h){return verify(h).then(function(ok){if(ok)setPreview(h)})}).catch(function(){});
   }
   function showBadge(){
     if(badge||!document.body)return;
@@ -38,6 +46,7 @@
     var end=el('a',null,'終了');end.href='?preview=off';badge.append(end);
     document.body.append(badge);
   }
+  function hideBadge(){if(badge){badge.remove();badge=null}}
 
   function store(value){try{value?sessionStorage.setItem(KEY,JSON.stringify(value)):sessionStorage.removeItem(KEY)}catch(e){}}
   function cached(){try{return JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(e){return null}}
@@ -72,21 +81,33 @@
     document.title=document.title.replace(/^【メンテナンス中】/,'');
   }
 
+  // During maintenance: a browser holding a still-valid key sees the site.
+  function maintenance(message){
+    var h=previewHash();
+    if(!h){hideBadge();show(message);return}
+    verify(h).then(function(ok){
+      if(ok===true){hide();showBadge()}
+      else{if(ok===false)setPreview(null);hideBadge();show(message)}
+    });
+  }
+
   function check(){
-    var preview=previewActive();
     var prev=cached();
-    if(prev&&prev.on){if(preview)showBadge();else show(prev.message)}
-    if(!window.supabase||typeof window.supabase.createClient!=='function')return;
-    var sb=window.supabase.createClient('https://qvxoxrzvxyyribqjnpkb.supabase.co','sb_publishable_1zOA0YpTtJkNYsmm4zXxsA_wSJpdHKe',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-    var timer=new Promise(function(_,reject){setTimeout(function(){reject(new Error('timeout'))},5000)});
-    Promise.race([sb.from('service_statuses').select('status,message').eq('service_key','official-site').maybeSingle(),timer])
+    if(prev&&prev.on){if(previewHash())showBadge();else show(prev.message)}
+    if(!sb)return;
+    withTimeout(sb.from('service_statuses').select('status,message').eq('service_key','official-site').maybeSingle(),5000)
       .then(function(r){
         if(r.error||!r.data)return; // unknown: keep the page as it is
-        if(r.data.status==='maintenance'){store({on:true,message:r.data.message||''});if(preview)showBadge();else show(r.data.message||'')}
-        else{store(null);if(prev&&prev.on)hide();if(badge){badge.remove();badge=null}}
+        if(r.data.status==='maintenance'){store({on:true,message:r.data.message||''});maintenance(r.data.message||'')}
+        else{store(null);if(prev&&prev.on)hide();hideBadge()}
       })
       .catch(function(){});
   }
-  function start(){handlePreviewParam().then(check,check)}
+  function start(){
+    if(window.supabase&&typeof window.supabase.createClient==='function'){
+      sb=window.supabase.createClient('https://qvxoxrzvxyyribqjnpkb.supabase.co','sb_publishable_1zOA0YpTtJkNYsmm4zXxsA_wSJpdHKe',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+    }
+    handlePreviewParam().then(check,check);
+  }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
