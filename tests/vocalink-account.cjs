@@ -31,3 +31,9 @@ test('every page with the contact button in its header also links to the account
   assert.ok(pages.length >= 14);
   for (const page of pages) assert.match(read(page), /class="nav-cta"[^\n]*\n\s*<a class="nav-account" href="\/?account\.html"/, page);
 });
+
+test('the staff portal is not listed, and the service panel starts hidden for ordinary accounts', () => {
+  const html = read('account.html');
+  assert.doesNotMatch(html, /portal\.vocalink-team\.com|従業員ポータル/);
+  assert.match(html, /<section class="account-panel" id="service-admin"[^>]* hidden>/);
+});
