@@ -200,3 +200,4 @@
   .recruit-page .rec-sec{padding-top:70px}
   .recruit-page .req{padding:8px 22px}
 }
+.sub main .archive-note{padding:14px 18px;border:1px solid var(--line-hi);border-left:3px solid var(--a1);border-radius:10px;background:#fff;color:var(--text)}
