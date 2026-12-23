@@ -130,20 +130,45 @@
 
   async function openHome(user) {
     byId('home-email').textContent = user.email;
-    byId('services').hidden = true;
+    byId('services').hidden = byId('home-roles').hidden = true;
     show('home');
-    const [profile, role] = await Promise.all([
+    const [profile, role, mine] = await Promise.all([
       sb.from('profiles').select('display_name').eq('id', user.id).maybeSingle(),
       sb.rpc('current_official_role'),
+      sb.rpc('my_account_services'),
       loadGrants()
     ]);
     byId('profile-name').value = profile.data?.display_name || user.user_metadata?.display_name || '';
     // Only decides which links to show. Each service checks access itself.
-    // Staff: an active team member here, or the owner of a confirmed company address.
-    const staff = Boolean(role.data) || /@vocalink-team\.com$/i.test(user.email || '');
-    byId('service-portal').hidden = !staff;
     byId('service-admin').hidden = !['admin', 'super_admin'].includes(role.data);
-    byId('services').hidden = !staff;
+    renderServices(mine);
+  }
+
+  function renderServices({data, error}) {
+    const list = byId('service-list');
+    for (const item of [...list.children]) if (item.id !== 'service-admin') item.remove();
+    const roles = (data?.roles || []).map(role => {
+      const item = document.createElement('li');
+      const dot = document.createElement('i');
+      dot.style.background = role.color;
+      item.append(dot, role.name);
+      return item;
+    });
+    byId('home-roles').replaceChildren(...roles);
+    byId('home-roles').hidden = !roles.length;
+    for (const service of data?.services || []) {
+      if (!/^https:\/\//i.test(service.url)) continue;
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      const about = document.createElement('span');
+      link.href = service.url;
+      link.textContent = service.name;
+      about.textContent = service.description;
+      item.append(link, about);
+      list.insertBefore(item, byId('service-admin'));
+    }
+    byId('services-error').hidden = !error;
+    byId('services').hidden = !error && byId('service-admin').hidden && list.children.length === 1;
   }
 
   async function refresh() {

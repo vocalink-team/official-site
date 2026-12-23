@@ -32,8 +32,11 @@ test('every page with the contact button in its header also links to the account
   for (const page of pages) assert.match(read(page), /class="nav-cta"[^\n]*\n\s*<a class="nav-account" href="\/?account\.html"/, page);
 });
 
-test('service links start hidden, so ordinary accounts never see staff services', () => {
-  for (const id of ['services', 'service-portal', 'service-admin']) {
+test('service links start hidden, and the list comes from the database', () => {
+  const html = read('account.html');
+  for (const id of ['services', 'service-admin']) {
     assert.match(html, new RegExp('id="' + id + '"[^>]* hidden>'), id);
   }
+  assert.doesNotMatch(html, /portal\.vocalink-team\.com/);
+  assert.match(read('account.js'), /rpc\('my_account_services'\)/);
 });
