@@ -10,7 +10,7 @@
 <title>VOCALINK ACCOUNT | VOCALINK-TEAM</title>
 <link rel="stylesheet" href="site.css?v=2.42.0-account">
 <link rel="stylesheet" href="pages.css?v=2.27.2-ux">
-<link rel="stylesheet" href="account.css?v=2.40.0">
+<link rel="stylesheet" href="account.css?v=2.44.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body class="sig sub account-page">
@@ -112,6 +112,7 @@
 <section class="account-panel" aria-labelledby="profile-heading">
 <h2 id="profile-heading">プロフィール</h2>
 <p class="account-meta" id="home-email"></p>
+<ul class="role-chips" id="home-roles" aria-label="付いているロール" hidden></ul>
 <form id="profile-form">
 <label for="profile-name">表示名</label>
 <input id="profile-name" type="text" autocomplete="nickname" maxlength="50" required>
@@ -121,8 +122,8 @@
 </section>
 <section class="account-panel" id="services" aria-labelledby="services-heading" hidden>
 <h2 id="services-heading">使えるサービス</h2>
-<ul class="service-list">
-<li id="service-portal" hidden><a href="https://portal.vocalink-team.com/">従業員ポータル</a><span>従業員用</span></li>
+<p class="account-meta" id="services-error" hidden>サービスの一覧を取得できませんでした。時間をおいて、ページを再読み込みしてください。</p>
+<ul class="service-list" id="service-list">
 <li id="service-admin" hidden><a href="admin.html">公式サイトの管理画面</a><span>管理者用</span></li>
 </ul>
 </section>
@@ -160,7 +161,7 @@
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
-<script src="account.js?v=2.43.0"></script>
+<script src="account.js?v=2.44.0"></script>
 <script src="site.js?v=2.27.2-ux"></script>
 </body>
 </html>
