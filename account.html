@@ -119,10 +119,11 @@
 </form>
 <div class="account-links"><button type="button" class="link" id="logout">ログアウト</button></div>
 </section>
-<section class="account-panel" id="service-admin" aria-labelledby="services-heading" hidden>
+<section class="account-panel" id="services" aria-labelledby="services-heading" hidden>
 <h2 id="services-heading">使えるサービス</h2>
 <ul class="service-list">
-<li><a href="admin.html">公式サイトの管理画面</a><span>管理者用</span></li>
+<li id="service-portal" hidden><a href="https://portal.vocalink-team.com/">従業員ポータル</a><span>従業員用</span></li>
+<li id="service-admin" hidden><a href="admin.html">公式サイトの管理画面</a><span>管理者用</span></li>
 </ul>
 </section>
 <section class="account-panel" aria-labelledby="grants-heading">
@@ -159,7 +160,7 @@
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
-<script src="account.js?v=2.40.0"></script>
+<script src="account.js?v=2.43.0"></script>
 <script src="site.js?v=2.27.2-ux"></script>
 </body>
 </html>
