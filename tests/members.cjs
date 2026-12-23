@@ -1,0 +1,23 @@
+// Member management: account deletion is for super administrators, and values are never markup.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+
+test('account deletion checks the caller, the target, and signature documents before deleting', () => {
+  const sql = read('supabase/sql/admin_delete_account.sql');
+  const steps = ['if not private.is_vocalink_super_admin() then', 'if p_user = auth.uid() then', "detail = 'mismatch'", "detail = 'signatures'", 'delete from auth.users'];
+  const at = steps.map(step => sql.indexOf(step));
+  assert.ok(at[0] > 0);
+  assert.deepEqual(at, [...at].sort((a, b) => a - b));
+  for (const schema of ['private', 'public']) {
+    assert.ok(sql.includes(`revoke all on function ${schema}.admin_delete_account(uuid, text) from public, anon;`), schema);
+  }
+});
+test('the member page shares the admin style and never writes values as markup', () => {
+  const html = read('members.html');
+  assert.match(html, /href="admin\.css\?v=/);
+  assert.doesNotMatch(html, /<style|style=/);
+  assert.doesNotMatch(read('members.js'), /innerHTML|insertAdjacentHTML|outerHTML/);
+});
