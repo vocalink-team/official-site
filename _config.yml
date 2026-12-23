@@ -12,3 +12,5 @@ exclude:
   - package-lock.json
   - README.md
   - VL-0001-BROWSER-TEST.md
+include:
+  - .well-known
