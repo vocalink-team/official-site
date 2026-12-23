@@ -40,3 +40,16 @@ test('service links start hidden, and the list comes from the database', () => {
   assert.doesNotMatch(html, /portal\.vocalink-team\.com/);
   assert.match(read('account.js'), /rpc\('my_account_services'\)/);
 });
+
+test('withdrawing needs a fresh password sign-in, and the database refuses members and service tokens', () => {
+  const submit = js.slice(js.indexOf("onSubmit('withdraw-form'"));
+  const check = submit.indexOf('signInWithPassword(');
+  assert.ok(check > 0 && check < submit.indexOf("rpc('withdraw_my_account')"));
+  const sql = read('supabase/sql/withdraw_my_account.sql');
+  const remove = sql.indexOf('delete from auth.users');
+  for (const guard of ["auth.jwt()->>'client_id' is not null", "detail = 'reauth'", "detail = 'member'", "detail = 'signatures'"]) {
+    const at = sql.indexOf(guard);
+    assert.ok(at > 0 && at < remove, guard);
+  }
+  assert.match(sql, /revoke all on function public\.withdraw_my_account\(\) from public, anon/);
+});

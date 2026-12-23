@@ -10,7 +10,7 @@
 <title>VOCALINK ACCOUNT | VOCALINK-TEAM</title>
 <link rel="stylesheet" href="site.css?v=2.43.1-tax">
 <link rel="stylesheet" href="pages.css?v=2.27.2-ux">
-<link rel="stylesheet" href="account.css?v=2.44.0">
+<link rel="stylesheet" href="account.css?v=2.47.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body class="sig sub account-page">
@@ -132,6 +132,26 @@
 <p id="grants-status" class="account-meta" role="status"></p>
 <ul id="grants" class="service-list"></ul>
 </section>
+<section class="account-panel" aria-labelledby="withdraw-heading">
+<h2 id="withdraw-heading">退会</h2>
+<p class="account-meta" id="withdraw-member" hidden>メンバーのアカウントは、この画面では退会できません。最高管理者に削除を依頼してください。</p>
+<div id="withdraw-self" hidden>
+<p class="account-meta">アカウントを完全に削除します。</p>
+<div class="account-links"><button type="button" class="link danger" id="withdraw-open" aria-expanded="false" aria-controls="withdraw-form">退会の手続きへ進む</button></div>
+<form id="withdraw-form" hidden>
+<ul class="withdraw-notes">
+<li>表示名、ロール、サービスとの連携が消え、<strong>元に戻せません</strong>。</li>
+<li>VOCALINK ACCOUNTでログインするサービスに入れなくなります。</li>
+<li>お問い合わせの内容や、連携先のサービスに保存された情報は、この操作では消えません。</li>
+</ul>
+<label for="withdraw-password">確認のため、現在のパスワードを入力してください</label>
+<input id="withdraw-password" type="password" autocomplete="current-password" required>
+<label class="consent"><input id="withdraw-consent" type="checkbox" required><span>元に戻せないことを理解し、退会します</span></label>
+<button type="submit" class="danger-button">退会してアカウントを削除</button>
+<div class="account-links"><button type="button" class="link" id="withdraw-cancel">やめる</button></div>
+</form>
+</div>
+</section>
 </div>
 </main>
 <footer class="site-footer">
@@ -161,7 +181,7 @@
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
-<script src="account.js?v=2.44.0"></script>
+<script src="account.js?v=2.47.0"></script>
 <script src="site.js?v=2.27.2-ux"></script>
 </body>
 </html>
