@@ -130,7 +130,7 @@
 
   async function openHome(user) {
     byId('home-email').textContent = user.email;
-    byId('service-admin').hidden = true;
+    byId('services').hidden = true;
     show('home');
     const [profile, role] = await Promise.all([
       sb.from('profiles').select('display_name').eq('id', user.id).maybeSingle(),
@@ -138,8 +138,12 @@
       loadGrants()
     ]);
     byId('profile-name').value = profile.data?.display_name || user.user_metadata?.display_name || '';
-    // Only hides the link. The database decides what an administrator can open.
+    // Only decides which links to show. Each service checks access itself.
+    // Staff: an active team member here, or the owner of a confirmed company address.
+    const staff = Boolean(role.data) || /@vocalink-team\.com$/i.test(user.email || '');
+    byId('service-portal').hidden = !staff;
     byId('service-admin').hidden = !['admin', 'super_admin'].includes(role.data);
+    byId('services').hidden = !staff;
   }
 
   async function refresh() {
