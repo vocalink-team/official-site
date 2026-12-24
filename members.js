@@ -169,7 +169,7 @@
       .select('actor_id,action,target_type,details,created_at').order('created_at', {ascending: false}).limit(100);
     byId('auditStatus').textContent = error ? failure(error) : `新しい順に${data.length}件`;
     if (error) return;
-    const actions = {INSERT: 'メンバーを追加', UPDATE: 'メンバーを変更', DELETE: 'メンバーから外した', DELETE_ACCOUNT: 'アカウントを削除'};
+    const actions = {INSERT: 'メンバーを追加', UPDATE: 'メンバーを変更', DELETE: 'メンバーから外した', DELETE_ACCOUNT: 'アカウントを削除', WITHDRAW_ACCOUNT: '本人が退会'};
     byId('auditRows').replaceChildren(...data.map(log => {
       const {email, role, status, ...rest} = log.details || {};
       const about = [role && '権限：' + roleName(role), status && '状態：' + (statusNames[status] || status),

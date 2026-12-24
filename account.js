@@ -128,8 +128,17 @@
     }
   }
 
+  function toggleWithdraw(open) {
+    byId('withdraw-form').reset();
+    byId('withdraw-form').hidden = !open;
+    byId('withdraw-open').hidden = open;
+    byId('withdraw-open').setAttribute('aria-expanded', String(open));
+  }
+
   async function openHome(user) {
     byId('home-email').textContent = user.email;
+    byId('withdraw-self').hidden = byId('withdraw-member').hidden = true;
+    toggleWithdraw(false);
     byId('services').hidden = byId('home-roles').hidden = true;
     show('home');
     const [profile, role, mine] = await Promise.all([
@@ -142,6 +151,9 @@
     // Only decides which links to show. Each service checks access itself.
     byId('service-admin').hidden = !['admin', 'super_admin'].includes(role.data);
     renderServices(mine);
+    // The database refuses members as well; this only avoids a pointless form.
+    byId('withdraw-member').hidden = !role.data;
+    byId('withdraw-self').hidden = !!role.data;
   }
 
   function renderServices({data, error}) {
@@ -255,6 +267,47 @@
     if (error) return say('保存できませんでした。', true);
     const saved = await sb.from('profiles').update({display_name: name, updated_at: new Date().toISOString()}).eq('id', data.user.id);
     say(saved.error ? '保存できませんでした。もう一度お試しください。' : '表示名を保存しました。', !!saved.error);
+  });
+
+  byId('withdraw-open').addEventListener('click', () => {
+    say('');
+    toggleWithdraw(true);
+    byId('withdraw-password').focus();
+  });
+  byId('withdraw-cancel').addEventListener('click', () => {
+    toggleWithdraw(false);
+    byId('withdraw-open').focus();
+  });
+  onSubmit('withdraw-form', async () => {
+    say('');
+    const current = await sb.auth.getUser();
+    if (current.error || !current.data.user) {
+      show('login');
+      return say('ログインの期限が切れました。もう一度ログインしてください。', true);
+    }
+    // A fresh password sign-in proves who is asking. The database checks its time.
+    const signIn = await sb.auth.signInWithPassword({
+      email: current.data.user.email, password: byId('withdraw-password').value
+    });
+    if (signIn.error) {
+      byId('withdraw-password').value = '';
+      return say(signIn.error.code === 'invalid_credentials' ? 'パスワードが違います。退会は完了していません。'
+        : '本人確認ができませんでした。退会は完了していません。時間をおいてもう一度お試しください。', true);
+    }
+    const {error} = await sb.rpc('withdraw_my_account');
+    if (error) {
+      console.error('withdraw failed', error);
+      return say({
+        member: 'メンバーのアカウントは、この画面では退会できません。最高管理者に削除を依頼してください。',
+        signatures: '電子署名の書類が残っているため、退会できません。お問い合わせください。',
+        reauth: '本人確認の期限が切れました。もう一度パスワードを入力してください。'
+      }[error.details] || '退会できませんでした。時間をおいてもう一度お試しください。', true);
+    }
+    toggleWithdraw(false);
+    // The account is gone, so only this browser's copy of the session is left to clear.
+    await sb.auth.signOut({scope: 'local'}).catch(() => {});
+    show('login');
+    say('退会しました。ご利用ありがとうございました。');
   });
 
   async function signOut() {
