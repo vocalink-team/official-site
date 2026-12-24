@@ -1,6 +1,6 @@
 -- VOCALINK ACCOUNT: record which version of the terms and privacy policy each person agreed to at sign-up.
--- The sign-up form sends terms_version / privacy_version in the user metadata; the existing
 -- 2026-12-24 本番適用済み（migration account_consents）。
+-- The sign-up form sends terms_version / privacy_version in the user metadata; the existing
 -- handle_new_user trigger copies them here with the server's time. Clients can read their own
 -- records but can never write, change or delete them. Accounts created by an administrator
 -- (invitations) have no consent row, because the person did not use the sign-up form.
