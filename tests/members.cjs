@@ -31,3 +31,9 @@ test('only the member page may contact the staff portal, and leaving members sto
   assert.ok(remove.indexOf('setPortal(current, false)') > 0);
   assert.ok(remove.indexOf('setPortal(current, false)') < remove.indexOf('await action()'));
 });
+
+test('the log forgets the address of an account once it is deleted', () => {
+  const sql = read('supabase/sql/team_audit_log_privacy.sql');
+  assert.match(sql, /create trigger trg_forget_log_email after delete on auth\.users/);
+  assert.match(sql, /'DELETE_ACCOUNT', 'account', p_user::text, '\{\}'::jsonb/);
+});
