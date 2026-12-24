@@ -1,0 +1,35 @@
+/* company.html: profile and organization chart */
+.co-sec{padding:40px 0 70px}
+.co-sec .info{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.org{max-width:1000px}
+.org .org-en{display:block;font:500 10px var(--mono);letter-spacing:.2em;color:var(--a1)}
+.org-root{display:inline-flex;flex-direction:column;gap:6px;padding:18px 28px;border-radius:16px;background:var(--text);color:#fff}
+.org-root .org-en{color:#9db4ee}
+.org-root strong{font-size:20px;letter-spacing:.04em}
+.org-branches{list-style:none;margin:0;padding:24px 0 0 40px}
+.org-node{position:relative;display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:center;margin:0 0 14px;padding:20px 24px;border:1px solid var(--line-hi);border-radius:16px;background:#fff}
+/* trunk and branch lines */
+.org-node::before{content:"";position:absolute;left:-26px;top:-14px;bottom:-1px;width:1px;background:var(--line-hi)}
+.org-node:first-child::before{top:-24px}
+.org-node:last-child::before{bottom:auto;height:48px}
+.org-node::after{content:"";position:absolute;left:-26px;top:34px;width:26px;height:1px;background:var(--line-hi)}
+.org-head{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:4px;align-items:baseline}
+.org-head .org-en{grid-column:2}
+.org-head strong{grid-column:2;font-size:16px;line-height:1.5}
+.org-no{grid-row:1/span 2;font:600 13px var(--mono);color:var(--dim);align-self:start;padding-top:1px}
+.org-exec{border-left:3px solid var(--a1);grid-template-columns:1fr}
+.org-exec .org-head{grid-template-columns:1fr}
+.org-exec .org-head .org-en,.org-exec .org-head strong{grid-column:1}
+.org-roles,.org-sub{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.org-roles li{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(36,87,214,.04);font-size:13px;line-height:1.4}
+.org-roles .org-has-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:5px 6px 5px 13px}
+.org-sub li{background:#fff;border-style:dashed;padding:4px 11px;font-size:12px;color:var(--muted)}
+.org-sub li::before{content:"└ ";color:var(--dim)}
+@media (max-width:760px){
+  .co-sec .info{grid-template-columns:1fr}
+  .org-branches{padding-left:26px}
+  .org-node{grid-template-columns:1fr;gap:12px;padding:16px 18px}
+  .org-node::before{left:-16px}
+  .org-node::after{left:-16px;width:16px;top:30px}
+  .org-node:last-child::before{height:44px}
+}

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
-const pages = ['index.html','pricing.html','news.html','news-detail.html','recruit.html','request.html','terms.html','privacy.html','commercial-law.html','security.html','sitemap.html','status.html'];
+const pages = ['index.html','pricing.html','news.html','news-detail.html','recruit.html','request.html','terms.html','privacy.html','commercial-law.html','security.html','sitemap.html','status.html','company.html'];
 
 test('public pages have share-card tags with an absolute image URL', () => {
   for (const page of pages) {
