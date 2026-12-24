@@ -46,7 +46,7 @@ body.sig.loading{overflow:hidden}
 .brand svg{width:38px;height:38px;flex:none}
 .brand b{font-weight:800}.brand b span{color:var(--muted);font-weight:500}
 .nav-links{display:flex;align-items:center;gap:4px;font-size:13px}
-.nav-links a{padding:8px 13px;border-radius:999px;color:#3a3a3a;transition:background .2s,color .2s}
+.nav-links a{padding:8px 11px;border-radius:999px;color:#3a3a3a;white-space:nowrap;transition:background .2s,color .2s}
 .nav-links a:hover{background:var(--panel-hi);color:var(--text)}
 .nav-links a[aria-current]{background:var(--a-soft);color:var(--a2);font-weight:600}
 .nav-links a.nav-cta{background:var(--text);color:#fff;font-weight:700;margin-left:8px}
@@ -54,6 +54,18 @@ body.sig.loading{overflow:hidden}
 .nav-links a.nav-account{border:1px solid var(--line-hi);background:#fff;color:var(--text);font-weight:700;white-space:nowrap}
 .nav-links a.nav-account:hover{border-color:var(--text)}
 .nav-links .small{font-size:11px;color:var(--muted)}
+/* ほかのVOCALINKサービスへの切り替え */
+.site-switch{position:relative}
+.site-switch summary{display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;color:#3a3a3a;white-space:nowrap;cursor:pointer;list-style:none;transition:background .2s,color .2s}
+.site-switch summary::-webkit-details-marker{display:none}
+.site-switch summary:after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.site-switch[open] summary:after{margin-top:3px;transform:rotate(225deg)}
+.site-switch summary:hover,.site-switch[open] summary{background:var(--panel-hi);color:var(--text)}
+.site-switch summary:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.site-switch ul{position:absolute;right:0;top:calc(100% + 10px);width:250px;margin:0;padding:8px;list-style:none;border:1px solid var(--line-hi);border-radius:var(--r);background:#fff;box-shadow:var(--shadow)}
+.nav-links .site-switch li a{display:block;padding:10px 12px;border-radius:12px;font-weight:600;line-height:1.5}
+.nav-links .site-switch li a:hover{background:var(--a-soft)}
+.site-switch small{display:block;color:var(--muted);font-size:12px;font-weight:400}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line-hi);border-radius:12px;background:var(--panel);color:var(--text);cursor:pointer}
 .menu-btn span{display:block;width:18px;height:1.5px;background:currentColor;margin:4px auto;transition:transform .25s,opacity .25s}
 .menu-open .menu-btn span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
@@ -248,9 +260,12 @@ a.link-row:hover{border-color:var(--line-hi);background:var(--panel-hi)}
 .no-js .rv{opacity:1;transform:none}
 
 /* responsive */
-@media(min-width:1081px) and (max-width:1200px){.nav-links .opt{display:none}}
-@media(max-width:1080px){
+@media(min-width:1141px) and (max-width:1260px){.nav-links .opt{display:none}}
+@media(max-width:1140px){
   .menu-btn{display:block}
+  .site-switch summary{padding:14px 12px;border-radius:10px;font-size:15px}
+  .site-switch ul{position:static;width:auto;padding:0 0 6px 12px;border:0;box-shadow:none}
+  .nav-links{max-height:calc(100vh - 76px);overflow-y:auto}
   .nav-links{position:fixed;inset:76px 0 auto;flex-direction:column;align-items:stretch;gap:2px;padding:14px 16px 24px;background:rgb(255 255 255/.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s}
   .menu-open .nav-links{transform:none;opacity:1;visibility:visible}
   .nav-links a{padding:14px 12px;border-radius:10px;font-size:15px}
