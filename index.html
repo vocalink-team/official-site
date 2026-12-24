@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js https://challenges.cloudflare.com 'sha256-m7aG9LlB+xXYmKauDiEa+FDJ72If9vRkjoSl9NiwxGQ=' 'sha256-zVM/U7PsLg4s3IuBviHvbGkv7p5ueURUcFCKl2IF9Rs=' 'sha256-d9OWeL89s0OB0DkxNacQ/TlLpS8/sJMaZ1bIeILLww8=' 'sha256-7lSWqYUO1XjjHRjypSEMLpGQarI+LgEyF5uMEQw3XV8='; script-src-attr 'none'; style-src 'self' 'sha256-VzQxt4KP65XFsKNBQNlNqvYd3E5l0xWnhaDimuxUePE='; style-src-attr 'none'; img-src 'self' data: blob: https://qvxoxrzvxyyribqjnpkb.supabase.co; font-src 'self' data:; connect-src 'self' https://qvxoxrzvxyyribqjnpkb.supabase.co wss://qvxoxrzvxyyribqjnpkb.supabase.co https://raw.githubusercontent.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; worker-src 'self' blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="2.49.1">
+<meta name="version" content="2.50.0">
 <meta name="description" content="VOCALINK-TEAMは、Web・ゲーム・デジタルコンテンツを中心に、アイデアを実際に使えるプロダクトへ変えていくクリエイティブチームです。">
 <meta name="theme-color" content="#ffffff">
 <title>VOCALINK-TEAM | CREATE → WHAT'S NEXT</title>
@@ -354,7 +354,7 @@
   </div>
 </footer>
 
-<script src="request-config.js?v=2.49.1"></script>
+<script src="request-config.js?v=2.50.0"></script>
 <script src="site.js?v=2.47.0-services"></script>
 <script>
 const trackEvent=(event_name,target_key=null,source_key=null,metadata={})=>{try{return supabaseClient.from('analytics_events').insert({service_key:'official-site',event_name,page_path:location.pathname||'/',target_key,source_key,metadata}).then(()=>{}).catch(()=>{})}catch(e){}};
