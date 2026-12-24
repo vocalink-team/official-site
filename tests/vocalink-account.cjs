@@ -45,11 +45,13 @@ test('withdrawing needs a fresh password sign-in, and the database refuses membe
   const submit = js.slice(js.indexOf("onSubmit('withdraw-form'"));
   const check = submit.indexOf('signInWithPassword(');
   assert.ok(check > 0 && check < submit.indexOf("rpc('withdraw_my_account')"));
-  const sql = read('supabase/sql/withdraw_my_account.sql');
+  assert.ok(submit.indexOf("rpc('my_withdrawal_block')") < submit.indexOf('leavePortal('));
+  assert.ok(submit.indexOf('leavePortal(') < submit.indexOf("rpc('withdraw_my_account')"));
+  const sql = read('supabase/sql/withdraw_by_role.sql');
   const remove = sql.indexOf('delete from auth.users');
-  for (const guard of ["auth.jwt()->>'client_id' is not null", "detail = 'reauth'", "detail = 'member'", "detail = 'signatures'"]) {
+  for (const guard of ["auth.jwt()->>'client_id' is not null", "detail = 'reauth'", 'v_block := private.my_withdrawal_block()', "'employee'", "'admin'", "'signatures'"]) {
     const at = sql.indexOf(guard);
     assert.ok(at > 0 && at < remove, guard);
   }
-  assert.match(sql, /revoke all on function public\.withdraw_my_account\(\) from public, anon/);
+  assert.match(sql, /revoke all on function public\.my_withdrawal_block\(\) from public, anon/);
 });

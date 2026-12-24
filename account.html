@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja" class="no-js">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js https://challenges.cloudflare.com ; script-src-attr 'none'; style-src 'self' ; style-src-attr 'none'; img-src 'self' data: blob: https://qvxoxrzvxyyribqjnpkb.supabase.co; font-src 'self' data:; connect-src 'self' https://qvxoxrzvxyyribqjnpkb.supabase.co wss://qvxoxrzvxyyribqjnpkb.supabase.co https://raw.githubusercontent.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; worker-src 'self' blob:">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js https://challenges.cloudflare.com ; script-src-attr 'none'; style-src 'self' ; style-src-attr 'none'; img-src 'self' data: blob: https://qvxoxrzvxyyribqjnpkb.supabase.co; font-src 'self' data:; connect-src 'self' https://qvxoxrzvxyyribqjnpkb.supabase.co wss://qvxoxrzvxyyribqjnpkb.supabase.co https://raw.githubusercontent.com https://challenges.cloudflare.com https://cmlafkiwveixvrctnnlx.supabase.co; frame-src 'self' https://challenges.cloudflare.com; worker-src 'self' blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="version" content="2.40.0">
 <meta name="robots" content="noindex">
@@ -135,14 +135,14 @@
 </section>
 <section class="account-panel" aria-labelledby="withdraw-heading">
 <h2 id="withdraw-heading">退会</h2>
-<p class="account-meta" id="withdraw-member" hidden>メンバーのアカウントは、この画面では退会できません。最高管理者に削除を依頼してください。</p>
+<p class="account-meta" id="withdraw-blocked" hidden></p>
 <div id="withdraw-self" hidden>
 <p class="account-meta">アカウントを完全に削除します。</p>
 <div class="account-links"><button type="button" class="link danger" id="withdraw-open" aria-expanded="false" aria-controls="withdraw-form">退会の手続きへ進む</button></div>
 <form id="withdraw-form" hidden>
 <ul class="withdraw-notes">
 <li>表示名、ロール、サービスとの連携が消え、<strong>元に戻せません</strong>。</li>
-<li>VOCALINK ACCOUNTでログインするサービスに入れなくなります。</li>
+<li>VOCALINK ACCOUNTでログインするサービスに入れなくなります。公式サイトのメンバー登録も外れます。</li>
 <li>お問い合わせの内容や、連携先のサービスに保存された情報は、この操作では消えません。</li>
 </ul>
 <label for="withdraw-password">確認のため、現在のパスワードを入力してください</label>
@@ -186,7 +186,7 @@
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
-<script src="account.js?v=2.47.0-consent"></script>
+<script src="account.js?v=2.53.0-consent"></script>
 <script src="site.js?v=2.47.0-services"></script>
 </body>
 </html>

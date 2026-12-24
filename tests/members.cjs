@@ -21,10 +21,10 @@ test('the member page shares the admin style and never writes values as markup',
   assert.doesNotMatch(html, /<style|style=/);
   assert.doesNotMatch(read('members.js'), /innerHTML|insertAdjacentHTML|outerHTML/);
 });
-test('only the member page may contact the staff portal, and leaving members stops portal access first', () => {
+test('only the member and account pages may contact the staff portal, and leaving members stops portal access first', () => {
   const portal = 'https://cmlafkiwveixvrctnnlx.supabase.co';
   for (const name of fs.readdirSync(path.join(__dirname, '..')).filter(n => n.endsWith('.html'))) {
-    assert.equal(read(name).includes(portal), name === 'members.html', name);
+    assert.equal(read(name).includes(portal), ['members.html', 'account.html'].includes(name), name);
   }
   const js = read('members.js');
   const remove = js.slice(js.indexOf('async function submitDelete('), js.indexOf("byId('removeMember').onclick"));
