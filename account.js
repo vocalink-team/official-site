@@ -5,6 +5,10 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const views = ['login', 'signup', 'forgot', 'recovery', 'consent', 'home'];
+  // The versions (制定日・改定日) of terms.html and privacy.html that the sign-up checkbox agrees to.
+  // The database records them with the server's time (supabase/sql/account_consents.sql).
+  // Update both when those pages change.
+  const POLICY_VERSIONS = {terms_version: '2027-01-01', privacy_version: '2027-01-01'};
   const notice = byId('notice');
 
   function say(text, isError = false) {
@@ -219,10 +223,11 @@
   onSubmit('signup-form', async form => {
     const name = byId('signup-name').value.trim();
     if (!name) return say('表示名を入力してください。', true);
+    if (!byId('signup-consent').checked) return say('利用規約とプライバシーポリシーへの同意が必要です。', true);
     const {data, error} = await sb.auth.signUp({
       email: byId('signup-email').value.trim(),
       password: byId('signup-password').value,
-      options: {data: {display_name: name, name}, emailRedirectTo: pageUrl(true)}
+      options: {data: {display_name: name, name, ...POLICY_VERSIONS}, emailRedirectTo: pageUrl(true)}
     });
     if (error) {
       say(error.code === 'weak_password' ? 'より推測されにくいパスワードにしてください。'
