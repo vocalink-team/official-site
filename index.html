@@ -9,7 +9,7 @@
 <title>VOCALINK-TEAM | CREATE → WHAT'S NEXT</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="vl-ui.css?v=2.25.12">
-<link rel="stylesheet" href="site.css?v=2.43.1-tax">
+<link rel="stylesheet" href="site.css?v=2.47.0-services">
 <script>try{if(sessionStorage.getItem('vl-loaded')==='1')document.documentElement.classList.add('vl-seen')}catch(e){}</script>
 <noscript><style>.loader{display:none}.rv{opacity:1;transform:none}.hero h1 .row>span{transform:none}</style></noscript>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -56,6 +56,7 @@
       <a href="company.html">運営情報</a>
       <a href="#news">お知らせ</a>
       <a class="opt small" href="#policies">規約・ポリシー</a>
+      <details class="site-switch"><summary>サービスサイト</summary><ul><li><a href="https://www.vocalink-team.com/" aria-current="true">VOCALINK-TEAM<small>公式サイト</small></a></li><li><a href="https://siteguard.vocalink-team.com/">SiteGuard<small>Webサイトの診断</small></a></li><li><a href="https://check.vocalink-team.com/">VOCAL CHECK<small>歌唱データの確認</small></a></li></ul></details>
       <a class="nav-cta" href="request.html">お問い合わせ</a>
       <a class="nav-account" href="account.html">ログイン / 新規登録</a>
     </nav>
@@ -350,7 +351,7 @@
 </footer>
 
 <script src="request-config.js?v=2.46.3"></script>
-<script src="site.js?v=2.27.2-ux"></script>
+<script src="site.js?v=2.47.0-services"></script>
 <script>
 const trackEvent=(event_name,target_key=null,source_key=null,metadata={})=>{try{return supabaseClient.from('analytics_events').insert({service_key:'official-site',event_name,page_path:location.pathname||'/',target_key,source_key,metadata}).then(()=>{}).catch(()=>{})}catch(e){}};
 trackEvent('page_view');

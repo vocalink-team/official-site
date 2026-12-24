@@ -22,6 +22,18 @@
     window.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
   }
 
+  // Service switcher: close on outside click or Escape
+  const siteSwitch = document.querySelector('.site-switch');
+  if (siteSwitch) {
+    document.addEventListener('click', e => { if (!siteSwitch.contains(e.target)) siteSwitch.open = false; });
+    siteSwitch.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !siteSwitch.open) return;
+      e.stopPropagation();
+      siteSwitch.open = false;
+      siteSwitch.querySelector('summary').focus();
+    });
+  }
+
   // Reveal on scroll
   const items = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && !reduce) {
