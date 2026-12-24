@@ -132,6 +132,24 @@
     }
   }
 
+  const withdrawBlocks = {
+    employee: '「従業員」ロールが付いているため、退会できません。先に、最高管理者に従業員ポータルの利用を止めてもらってください。',
+    admin: '管理者のアカウントは、この画面では退会できません。ほかの最高管理者に依頼してください。',
+    signatures: '電子署名の書類が残っているため、退会できません。お問い合わせください。',
+    signin: 'ログインの期限が切れました。もう一度ログインしてください。'
+  };
+  // Ends this person's access to the staff portal, which has its own database.
+  async function leavePortal(token) {
+    const response = await fetch('https://cmlafkiwveixvrctnnlx.supabase.co/functions/v1/vocalink-members', {
+      method: 'POST', body: JSON.stringify({action: 'leave'}),
+      headers: {'content-type': 'application/json', authorization: 'Bearer ' + token}
+    });
+    if (response.ok) return null;
+    const {code} = await response.json().catch(() => ({}));
+    return code === 'owner' ? '従業員ポータルのOwnerは退会できません。先に、ポータルのOwnerをほかの人に移してください。'
+      : '従業員ポータルの利用を止められなかったため、退会を中止しました。時間をおいてもう一度お試しください。';
+  }
+
   function toggleWithdraw(open) {
     byId('withdraw-form').reset();
     byId('withdraw-form').hidden = !open;
@@ -141,23 +159,25 @@
 
   async function openHome(user) {
     byId('home-email').textContent = user.email;
-    byId('withdraw-self').hidden = byId('withdraw-member').hidden = true;
+    byId('withdraw-self').hidden = byId('withdraw-blocked').hidden = true;
     toggleWithdraw(false);
     byId('services').hidden = byId('home-roles').hidden = true;
     show('home');
-    const [profile, role, mine] = await Promise.all([
+    const [profile, role, mine, block] = await Promise.all([
       sb.from('profiles').select('display_name').eq('id', user.id).maybeSingle(),
       sb.rpc('current_official_role'),
       sb.rpc('my_account_services'),
+      sb.rpc('my_withdrawal_block'),
       loadGrants()
     ]);
     byId('profile-name').value = profile.data?.display_name || user.user_metadata?.display_name || '';
     // Only decides which links to show. Each service checks access itself.
     byId('service-admin').hidden = !['admin', 'super_admin'].includes(role.data);
     renderServices(mine);
-    // The database refuses members as well; this only avoids a pointless form.
-    byId('withdraw-member').hidden = !role.data;
-    byId('withdraw-self').hidden = !!role.data;
+    // The database checks again; this only avoids a pointless form.
+    byId('withdraw-blocked').textContent = withdrawBlocks[block.data] || '';
+    byId('withdraw-blocked').hidden = !block.data;
+    byId('withdraw-self').hidden = !!block.data;
   }
 
   function renderServices({data, error}) {
@@ -299,12 +319,17 @@
       return say(signIn.error.code === 'invalid_credentials' ? 'パスワードが違います。退会は完了していません。'
         : '本人確認ができませんでした。退会は完了していません。時間をおいてもう一度お試しください。', true);
     }
+    // Check first, so nobody loses the portal over a withdrawal that would be refused.
+    const block = await sb.rpc('my_withdrawal_block');
+    if (block.error) return say('退会できませんでした。時間をおいてもう一度お試しください。', true);
+    if (block.data) return say(withdrawBlocks[block.data] || '退会できませんでした。', true);
+    const portalError = await leavePortal(signIn.data.session.access_token);
+    if (portalError) return say(portalError, true);
     const {error} = await sb.rpc('withdraw_my_account');
     if (error) {
       console.error('withdraw failed', error);
       return say({
-        member: 'メンバーのアカウントは、この画面では退会できません。最高管理者に削除を依頼してください。',
-        signatures: '電子署名の書類が残っているため、退会できません。お問い合わせください。',
+        ...withdrawBlocks,
         reauth: '本人確認の期限が切れました。もう一度パスワードを入力してください。'
       }[error.details] || '退会できませんでした。時間をおいてもう一度お試しください。', true);
     }

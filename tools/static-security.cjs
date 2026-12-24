@@ -24,8 +24,8 @@ function policy(html) {
     "style-src-attr " + (attributeHashes.length ? "'unsafe-hashes' " + attributeHashes.join(' ') : "'none'"),
     "img-src 'self' data: blob: https://qvxoxrzvxyyribqjnpkb.supabase.co",
     "font-src 'self' data:", "connect-src 'self' https://qvxoxrzvxyyribqjnpkb.supabase.co wss://qvxoxrzvxyyribqjnpkb.supabase.co https://raw.githubusercontent.com https://challenges.cloudflare.com" +
-      // Only the member page switches access to the staff portal.
-      (html.includes('src="members.js') ? ' https://cmlafkiwveixvrctnnlx.supabase.co' : ''),
+      // The member page switches access to the staff portal; the account page ends one's own on withdrawal.
+      (/src="(members|account)\.js/.test(html) ? ' https://cmlafkiwveixvrctnnlx.supabase.co' : ''),
     "frame-src 'self' https://challenges.cloudflare.com", "worker-src 'self' blob:"].join('; ');
 }
 const tag = html => '<meta http-equiv="Content-Security-Policy" content="' + policy(html) + '">';
