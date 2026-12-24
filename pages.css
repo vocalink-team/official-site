@@ -200,3 +200,4 @@
   .recruit-page .rec-sec{padding-top:70px}
   .recruit-page .req{padding:8px 22px}
 }
+.recruit-page .form-note{border-left:2px solid var(--a2);padding:10px 14px;color:var(--muted);font-size:13px;margin:20px 0 4px;background:rgba(0,0,0,0.025);border-radius:0 10px 10px 0;line-height:1.7}
