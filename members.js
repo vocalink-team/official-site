@@ -177,7 +177,7 @@
       const actor = members.find(m => m.user_id && m.user_id === log.actor_id);
       return row(new Date(log.created_at).toLocaleString('ja-JP'),
         actor ? actor.display_name : log.actor_id ? '登録のない人' : '自動処理・削除済みの人',
-        actions[log.action] || log.action, email || log.target_type, about || '—');
+        actions[log.action] || log.action, email || '削除済みのアカウント', about || '—');
     }));
     if (!data.length) byId('auditRows').append(emptyRow(5, '操作ログはありません。'));
   }
