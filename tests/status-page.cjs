@@ -22,3 +22,10 @@ test('checks are written only by the scheduled job and only for vocalink-team.co
   assert.match(sql, /revoke all on function private\.send_service_checks\(\) from public, anon, authenticated;/);
   assert.match(sql, /interval '8 days'/);
 });
+
+test('admin can schedule maintenance for every service, not only the official site', () => {
+  const html = read('admin.html');
+  assert.doesNotMatch(html, /\(x\.service_key==='official-site'\?'<div class="svc-window">/);
+  assert.match(html, /'<div class="svc-window"><div class="eyebrow">メンテナンス予約<\/div>/);
+  assert.match(html, /このサービスのサイト自体の表示は変わりません。/);
+});
